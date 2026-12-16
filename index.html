@@ -131,7 +131,7 @@
       }
       @keyframes preloaderFill { from { width: 4%; } to { width: 100%; } }
 
-      /* ---------- cute bubble loader for share / order waits ---------- */
+      /* ---------- cute bubble loader ---------- */
       .bubble-loader { display: none; align-items: flex-end; gap: 4px; height: 19px; flex: none; }
       .bubble-loader i {
         display: block; border-radius: 50%;
@@ -148,9 +148,6 @@
         42% { transform: translateY(-6px) scale(1.08); }
         68% { transform: translateY(0) scale(.94, .88); }
       }
-      .btn.is-sharing { cursor: progress; }
-      .btn.is-sharing > svg { display: none; }
-      .btn.is-sharing .bubble-loader { display: inline-flex; }
       /* green-on-white variant, used over the product detail photo */
       .detail-visual { position: relative; }
       .detail-img-loader {
@@ -326,7 +323,6 @@
       .product h3 { font-size: 21px; font-weight: 600; line-height: 1.22; }
       .product .benefit { color: var(--grey); font-size: 15px; line-height: 1.5; margin-top: 7px; flex: 1; }
       .product .btn { margin-top: 18px; width: 100%; padding: 11px 12px; font-size: 15px; min-height: 48px; }
-      .product .btn.is-sharing { opacity: .72; }
       .products-note { margin-top: 40px; color: var(--grey); font-size: 16px; text-align: center; }
       .products-note a { color: var(--green); font-weight: 500; text-decoration: none; }
       .products-note a:hover { text-decoration: underline; }
@@ -537,7 +533,6 @@
       }
       .cart-note { color: var(--grey); font-size: 14.5px; text-align: center; margin-bottom: 14px; }
       .cart-order { width: 100%; padding: 13px 24px; min-height: 54px; font-size: 17px; }
-      .cart-order.is-sharing { opacity: .72; }
       .cart-continue {
         display: block; margin: 12px auto 0; background: none; border: none; cursor: pointer;
         font-family: var(--sans); font-size: 15.5px; font-weight: 500; color: var(--green);
@@ -617,7 +612,6 @@
       .qty-lg .qty-n { min-width: 38px; font-size: 18px; }
       .detail-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
       .detail-actions .btn { width: 100%; min-height: 54px; font-size: 16.5px; padding: 13px 16px; }
-      .detail-actions .btn.is-sharing { opacity: .72; }
       .detail-add.added { background: var(--green-tint); color: var(--green-dark); }
       .detail-note { color: var(--grey); font-size: 14.5px; text-align: center; margin-top: 16px; }
       .detail-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
@@ -912,7 +906,7 @@
           <div class="section-head">
             <span class="kicker">01 · Our Products</span>
             <h2>Every bar we make, in one place</h2>
-            <p>All 14 products from our Jamnagar workshop, starting with the four best sellers our customers ask for first. Tap any product to see its details. Add soaps to your cart and order them together, or tap Order on a single product and its photo goes with your WhatsApp message. We will confirm the price and delivery with you on chat.</p>
+            <p>All 14 products from our Jamnagar workshop, starting with the four best sellers our customers ask for first. Tap any product to see its details. Add soaps to your cart and order them together, or tap Order on a single product and WhatsApp opens straight to us with that soap named in the message. We will confirm the price and delivery with you on chat.</p>
           </div>
           <div class="filters" role="group" aria-label="Filter products">
             <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All products <span>14</span></button>
@@ -1471,86 +1465,26 @@
         els.forEach(function (el) { io.observe(el); });
       })();
       (function () {
-        /* Product order buttons: send the product photo with the message.
-           WhatsApp click-to-chat links cannot attach a photo, so on mobile
-           we use the Web Share API - the share sheet opens, the visitor
-           picks WhatsApp, and the photo + message go together.
-           Where file sharing is not supported (most desktops), the button's
-           href opens WhatsApp with the product name and photo link prefilled. */
+        /* Product order buttons: open WhatsApp directly to Natural Ansh
+           (918347728612) with the product name and photo link prefilled.
+           No share sheet - the message always goes to the seller. */
         var buttons = document.querySelectorAll("#productGrid .product a.btn-wa");
-        if (!buttons.length) return;
-        var canShareFiles = false;
-        try {
-          canShareFiles = !!(
-            navigator.share &&
-            navigator.canShare &&
-            typeof File !== "undefined" &&
-            window.fetch &&
-            navigator.canShare({ files: [new File([""], "soap.png", { type: "image/png" })] })
-          );
-        } catch (err) {
-          canShareFiles = false;
-        }
         buttons.forEach(function (btn) {
           var card = btn.closest(".product");
           var nameEl = card ? card.querySelector("h3") : null;
           var imgEl = card ? card.querySelector(".photo img") : null;
           if (!nameEl || !imgEl) return;
           var name = nameEl.textContent.trim().replace(/\s+/g, " ");
-          var imgUrl = imgEl.src;
-          var message = "Namaste, mujhe ye soap chahiye: " + name + ". Price aur delivery bata dijiye.";
-          /* Plain href fallback (also what desktop visitors get): WhatsApp
-             chat prefilled with the product name and the photo link. */
+          var message = "Namaste, mujhe ye soap chahiye: " + name + " x1. Price aur delivery bata dijiye.";
           btn.href =
             "https://wa.me/918347728612?text=" +
-            encodeURIComponent(message + "\nPhoto: " + imgUrl);
-          if (!canShareFiles) return;
-          var filePromise = null;
-          function loadFile() {
-            if (!filePromise) {
-              filePromise = fetch(imgUrl)
-                .then(function (res) {
-                  if (!res.ok) throw new Error("image fetch failed");
-                  return res.blob();
-                })
-                .then(function (blob) {
-                  var fileName = imgUrl.split("/").pop().split("?")[0] || "natural-ansh-soap.png";
-                  return new File([blob], fileName, { type: blob.type || "image/png" });
-                });
-              filePromise.catch(function () { filePromise = null; });
-            }
-            return filePromise;
-          }
-          /* Warm the image fetch on first touch/hover so the share sheet
-             opens immediately on tap. */
-          btn.addEventListener("pointerdown", loadFile, { passive: true });
-          btn.addEventListener("focus", loadFile);
-          btn.addEventListener("click", function (e) {
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-            e.preventDefault();
-            if (btn.classList.contains("is-sharing")) return;
-            btn.classList.add("is-sharing");
-            loadFile()
-              .then(function (file) {
-                var data = { files: [file], text: message, title: "Natural Ansh - " + name };
-                if (!navigator.canShare(data)) throw new Error("file share unsupported");
-                return navigator.share(data);
-              })
-              .catch(function (err) {
-                if (err && err.name === "AbortError") return; /* visitor closed the share sheet */
-                var win = window.open(btn.href, "_blank", "noopener");
-                if (!win) window.location.assign(btn.href);
-              })
-              .then(function () {
-                btn.classList.remove("is-sharing");
-              });
-          });
+            encodeURIComponent(message + "\nPhoto: " + imgEl.src);
         });
       })();
       (function () {
         /* Cart: add soaps, adjust quantities, order everything together
-           in one WhatsApp message (photos attached via Web Share where
-           supported, otherwise a prefilled wa.me list). */
+           in one WhatsApp message sent directly to Natural Ansh
+           (918347728612) via a prefilled wa.me link. */
         var cartBtn = document.getElementById("cartBtn");
         var badge = document.getElementById("cartBadge");
         var drawer = document.getElementById("cartDrawer");
@@ -1562,18 +1496,6 @@
         var addBtns = document.querySelectorAll("#productGrid .add-cart");
         if (!cartBtn || !drawer || !addBtns.length) return;
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var canShareFiles = false;
-        try {
-          canShareFiles = !!(
-            navigator.share &&
-            navigator.canShare &&
-            typeof File !== "undefined" &&
-            window.fetch &&
-            navigator.canShare({ files: [new File([""], "soap.png", { type: "image/png" })] })
-          );
-        } catch (err) {
-          canShareFiles = false;
-        }
         var cart = new Map(); /* name -> { name, img, qty } */
         var inFlight = 0; /* fly-to-cart animations still running */
 
@@ -1587,6 +1509,7 @@
           var i = 1;
           cart.forEach(function (item) {
             lines.push(i + ". " + item.name + " x" + item.qty);
+            if (item.img) lines.push("   Photo: " + item.img);
             i++;
           });
           lines.push("Price aur delivery bata dijiye.");
@@ -1788,41 +1711,6 @@
           if (e.key === "Escape" && drawer.classList.contains("open")) closeCart();
         });
 
-        orderBtn.addEventListener("click", function (e) {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-          if (!canShareFiles || cart.size === 0) return; /* href fallback: wa.me list */
-          e.preventDefault();
-          if (orderBtn.classList.contains("is-sharing")) return;
-          orderBtn.classList.add("is-sharing");
-          var message = orderMessage();
-          var items = Array.from(cart.values());
-          Promise.all(
-            items.map(function (item) {
-              return fetch(item.img)
-                .then(function (res) {
-                  if (!res.ok) throw new Error("image fetch failed");
-                  return res.blob();
-                })
-                .then(function (blob) {
-                  var fileName = item.img.split("/").pop().split("?")[0] || "natural-ansh-soap.png";
-                  return new File([blob], fileName, { type: blob.type || "image/png" });
-                });
-            })
-          )
-            .then(function (files) {
-              var data = { files: files, text: message, title: "Natural Ansh order" };
-              if (!navigator.canShare(data)) throw new Error("file share unsupported");
-              return navigator.share(data);
-            })
-            .catch(function (err) {
-              if (err && err.name === "AbortError") return;
-              var win = window.open(orderBtn.href, "_blank", "noopener");
-              if (!win) window.location.assign(orderBtn.href);
-            })
-            .then(function () {
-              orderBtn.classList.remove("is-sharing");
-            });
-        });
         renderCart();
         renderBadge(false);
       })();
@@ -1989,13 +1877,6 @@
         var current = null;
         var qty = 1;
         var lastFocus = null;
-        var canShareFiles = false;
-        try {
-          canShareFiles = !!(
-            navigator.share && navigator.canShare && typeof File !== "undefined" && window.fetch &&
-            navigator.canShare({ files: [new File([""], "soap.png", { type: "image/png" })] })
-          );
-        } catch (err) { canShareFiles = false; }
 
         function syncCartBadge() {
           var n = window.NaturalAnshCart ? window.NaturalAnshCart.totalQty() : 0;
@@ -2119,41 +2000,11 @@
           }
           setTimeout(syncCartBadge, 780);
         });
-        els.order.addEventListener("click", function (e) {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-          if (!canShareFiles || !current) return; /* href fallback: wa.me with photo link */
-          e.preventDefault();
-          if (els.order.classList.contains("is-sharing")) return;
-          els.order.classList.add("is-sharing");
-          var message = orderMessage();
-          var img = current.img;
-          fetch(img)
-            .then(function (res) {
-              if (!res.ok) throw new Error("image fetch failed");
-              return res.blob();
-            })
-            .then(function (blob) {
-              var fileName = img.split("/").pop().split("?")[0] || "natural-ansh-soap.png";
-              var file = new File([blob], fileName, { type: blob.type || "image/png" });
-              var data = { files: [file], text: message, title: "Natural Ansh - " + current.name };
-              if (!navigator.canShare(data)) throw new Error("file share unsupported");
-              return navigator.share(data);
-            })
-            .catch(function (err) {
-              if (err && err.name === "AbortError") return;
-              var win = window.open(els.order.href, "_blank", "noopener");
-              if (!win) window.location.assign(els.order.href);
-            })
-            .then(function () { els.order.classList.remove("is-sharing"); });
-        });
       })();
     </script>
     <script>
       (function () {
-        /* Cute bubble loaders for actions that can involve a short wait:
-           - Order buttons show bouncing bubbles while the product photo is
-             fetched and the WhatsApp share sheet opens (the existing
-             .is-sharing state drives this).
+        /* Cute bubble loaders:
            - Add to Cart pops a few tiny bubbles from the button.
            - The product detail photo shows bubbles until it has loaded. */
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2164,17 +2015,6 @@
           span.innerHTML = "<i></i><i></i><i></i>";
           return span;
         }
-        var shareBtns = document.querySelectorAll(
-          "#productGrid .product a.btn-wa, #cartOrder, #detailOrder"
-        );
-        shareBtns.forEach(function (btn) {
-          btn.insertBefore(makeBubbles(), btn.firstChild);
-          new MutationObserver(function () {
-            if (btn.classList.contains("is-sharing")) btn.setAttribute("aria-busy", "true");
-            else btn.removeAttribute("aria-busy");
-          }).observe(btn, { attributes: true, attributeFilter: ["class"] });
-        });
-
         document.addEventListener("click", function (e) {
           if (reduced || !e.target.closest) return;
           var btn = e.target.closest(".add-cart, .detail-add");
