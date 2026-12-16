@@ -201,6 +201,7 @@
       .product h3 { font-size: 21px; font-weight: 600; line-height: 1.22; }
       .product .benefit { color: var(--grey); font-size: 15px; line-height: 1.5; margin-top: 7px; flex: 1; }
       .product .btn { margin-top: 18px; width: 100%; padding: 11px 12px; font-size: 15px; min-height: 48px; }
+      .product .btn.is-sharing { opacity: .72; }
       .products-note { margin-top: 40px; color: var(--grey); font-size: 16px; text-align: center; }
       .products-note a { color: var(--green); font-weight: 500; text-decoration: none; }
       .products-note a:hover { text-decoration: underline; }
@@ -311,6 +312,114 @@
       .wa-float svg { width: 28px; height: 28px; flex: none; }
       .wa-float .wa-label { display: none; white-space: nowrap; }
 
+      /* ---------- cart ---------- */
+      .card-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+      .product .card-actions .btn { margin-top: 0; }
+      .add-cart svg { width: 19px; height: 19px; }
+      .add-cart.added { background: var(--green-tint); color: var(--green-dark); }
+      .cart-btn {
+        position: relative; display: inline-flex; align-items: center; gap: 8px; flex: none;
+        font-family: var(--sans); font-weight: 500; font-size: 15px; letter-spacing: -.01em;
+        color: var(--ink); cursor: pointer; min-height: 44px; padding: 9px 18px;
+        background: var(--glass-grey); border: 1px solid var(--line); border-radius: 980px;
+        -webkit-backdrop-filter: saturate(180%) blur(14px);
+        backdrop-filter: saturate(180%) blur(14px);
+        transition: background .2s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .cart-btn:hover, .cart-btn:active { background: var(--green-tint); }
+      .cart-btn svg { width: 20px; height: 20px; color: var(--green); }
+      .cart-badge {
+        position: absolute; top: -6px; right: -6px; min-width: 23px; height: 23px;
+        padding: 0 6px; border-radius: 980px; background: var(--green); color: #fff;
+        font-size: 13px; font-weight: 700; line-height: 23px; text-align: center;
+        box-shadow: 0 4px 12px rgba(17, 92, 54, .35);
+      }
+      .cart-badge.bump { animation: badgeBump .45s ease; }
+      @keyframes badgeBump { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }
+      .cart-btn.pulse { animation: cartPulse .45s ease; }
+      @keyframes cartPulse { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+      .fly-img {
+        position: fixed; z-index: 200; pointer-events: none; margin: 0;
+        object-fit: contain; filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .25));
+        will-change: transform, opacity;
+      }
+      body.no-scroll { overflow: hidden; }
+      .cart-overlay {
+        position: fixed; inset: 0; z-index: 90; background: rgba(29, 29, 31, .32);
+        -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+        opacity: 0; transition: opacity .3s ease;
+      }
+      .cart-overlay.open { opacity: 1; }
+      .cart-drawer {
+        position: fixed; top: 0; right: 0; z-index: 95; height: 100dvh;
+        width: min(420px, 94vw); display: flex; flex-direction: column;
+        background: rgba(251, 251, 253, .86);
+        -webkit-backdrop-filter: saturate(180%) blur(24px);
+        backdrop-filter: saturate(180%) blur(24px);
+        border-left: 1px solid var(--line);
+        box-shadow: -24px 0 60px rgba(0, 0, 0, .16);
+        transform: translateX(105%); visibility: hidden;
+        transition: transform .38s cubic-bezier(.32, .72, .24, 1), visibility 0s linear .38s;
+      }
+      .cart-drawer.open { transform: none; visibility: visible; transition: transform .38s cubic-bezier(.32, .72, .24, 1); }
+      .cart-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 22px 24px 16px; border-bottom: 1px solid var(--line);
+      }
+      .cart-head h2 { font-size: 26px; font-weight: 700; }
+      .cart-close {
+        width: 42px; height: 42px; flex: none; border-radius: 50%; cursor: pointer;
+        display: flex; align-items: center; justify-content: center; color: var(--ink);
+        background: var(--glass-grey); border: 1px solid var(--line);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .cart-close svg { width: 19px; height: 19px; }
+      .cart-body { flex: 1; overflow-y: auto; padding: 10px 24px; }
+      .cart-empty { color: var(--grey); font-size: 16px; line-height: 1.6; text-align: center; padding: 56px 12px; }
+      .cart-items { list-style: none; margin: 0; padding: 0; }
+      .cart-item { display: flex; gap: 16px; align-items: center; padding-block: 16px; border-bottom: 1px solid var(--line); }
+      .cart-item:last-child { border-bottom: none; }
+      .cart-thumb {
+        width: 72px; height: 62px; flex: none; object-fit: contain; padding: 5px;
+        background: rgba(245, 245, 247, .85); border: 1px solid rgba(0, 0, 0, .05); border-radius: 16px;
+      }
+      .cart-item-main { flex: 1; min-width: 0; }
+      .cart-item-name { font-size: 17px; font-weight: 600; line-height: 1.3; }
+      .cart-item-row { display: flex; align-items: center; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
+      .qty {
+        display: inline-flex; align-items: center; gap: 2px;
+        background: var(--glass-grey); border: 1px solid var(--line); border-radius: 980px; padding: 3px;
+      }
+      .qty button {
+        width: 36px; height: 36px; border: none; border-radius: 50%; cursor: pointer;
+        background: transparent; color: var(--ink); font-size: 19px; line-height: 1;
+        font-family: var(--sans); display: flex; align-items: center; justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .qty button:hover, .qty button:active { background: #fff; }
+      .qty .qty-n { min-width: 26px; text-align: center; font-size: 16px; font-weight: 600; }
+      .cart-remove {
+        background: none; border: none; cursor: pointer; padding: 8px 2px;
+        font-family: var(--sans); font-size: 14.5px; font-weight: 500; color: #b3261e;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .cart-remove:hover { text-decoration: underline; }
+      .cart-foot {
+        padding: 18px 24px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        border-top: 1px solid var(--line);
+        background: rgba(255, 255, 255, .55);
+      }
+      .cart-note { color: var(--grey); font-size: 14.5px; text-align: center; margin-bottom: 14px; }
+      .cart-order { width: 100%; padding: 13px 24px; min-height: 54px; font-size: 17px; }
+      .cart-order.is-sharing { opacity: .72; }
+      .cart-continue {
+        display: block; margin: 12px auto 0; background: none; border: none; cursor: pointer;
+        font-family: var(--sans); font-size: 15.5px; font-weight: 500; color: var(--green);
+        padding: 8px 12px; -webkit-tap-highlight-color: transparent;
+      }
+      .cart-continue:hover { text-decoration: underline; }
+
       /* ---------- responsive ---------- */
       @media (max-width: 1020px) {
         nav.main { display: none; }
@@ -331,6 +440,10 @@
         .header-row { gap: 12px; padding-block: 6px; }
         .brand img { width: 86px; }
         .header-cta { display: none; }
+        .cart-btn { padding: 8px 15px; font-size: 14.5px; min-height: 42px; }
+        .cart-head { padding: 18px 20px 14px; }
+        .cart-body { padding: 6px 20px; }
+        .cart-foot { padding-inline: 20px; }
         .hero .wrap { padding-block: 48px 60px; }
         .hero h1 { font-size: clamp(42px, 11.5vw, 56px); }
         .hero .lede { font-size: 19px; margin-top: 18px; }
@@ -407,6 +520,9 @@
       <symbol id="i-box" viewBox="0 0 24 24">
         <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9zM3.5 7.5 12 12l8.5-4.5M12 12v9"/>
       </symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5.5 8h13l-1.1 12.5H6.6L5.5 8zM9 10.5V6.8a3 3 0 0 1 6 0v3.7"/>
+      </symbol>
       <symbol id="i-check" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
         <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m8.2 12.4 2.6 2.6 5-5.4"/>
@@ -431,6 +547,10 @@
             <a href="#mission">Our Mission</a>
             <a href="#bulk">Bulk Orders</a>
           </nav>
+          <button type="button" class="cart-btn" id="cartBtn" aria-label="Open cart" aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="cart-btn-label">Cart</span>
+            <span class="cart-badge" id="cartBadge" hidden>0</span>
+          </button>
           <a class="btn btn-wa header-cta" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20your%20handmade%20soaps." target="_blank" rel="noopener">
             <svg aria-hidden="true"><use href="#i-wa"/></svg> Order on WhatsApp
           </a>
@@ -492,7 +612,7 @@
           <div class="section-head">
             <span class="kicker">01 · Our Products</span>
             <h2>Every bar we make, in one place</h2>
-            <p>All 14 products from our Jamnagar workshop, starting with the four best sellers our customers ask for first. Tap any product to order it directly on WhatsApp - we will confirm the price and delivery with you on chat.</p>
+            <p>All 14 products from our Jamnagar workshop, starting with the four best sellers our customers ask for first. Add soaps to your cart and order them together, or tap Order on a single product and its photo goes with your WhatsApp message. We will confirm the price and delivery with you on chat.</p>
           </div>
           <div class="filters" role="group" aria-label="Filter products">
             <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All products <span>14</span></button>
@@ -508,9 +628,14 @@
               <div class="body">
                 <h3>Neem Soap</h3>
                 <p class="benefit">A fresh green bar made with neem leaves, for everyday cleansing.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Neem%20Soap." target="_blank" rel="noopener" aria-label="Order Neem Soap on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add Neem Soap to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Neem%20Soap." target="_blank" rel="noopener" aria-label="Order Neem Soap on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
             <article class="product" data-cat="best soap">
@@ -520,9 +645,14 @@
               <div class="body">
                 <h3>D Tan Soap</h3>
                 <p class="benefit">Our warm golden bar for skin that spends a lot of time in the sun.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20D%20Tan%20Soap." target="_blank" rel="noopener" aria-label="Order D Tan Soap on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add D Tan Soap to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20D%20Tan%20Soap." target="_blank" rel="noopener" aria-label="Order D Tan Soap on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
             <article class="product" data-cat="best soap">
@@ -532,9 +662,14 @@
               <div class="body">
                 <h3>Rose Soap</h3>
                 <p class="benefit">A soft pink bar with the gentle scent of roses.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Rose%20Soap." target="_blank" rel="noopener" aria-label="Order Rose Soap on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add Rose Soap to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Rose%20Soap." target="_blank" rel="noopener" aria-label="Order Rose Soap on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
             <article class="product" data-cat="best soap">
@@ -544,9 +679,14 @@
               <div class="body">
                 <h3>Charcoal Soap</h3>
                 <p class="benefit">A deep black bar for a clean, fresh-feeling wash.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Charcoal%20Soap." target="_blank" rel="noopener" aria-label="Order Charcoal Soap on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add Charcoal Soap to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Charcoal%20Soap." target="_blank" rel="noopener" aria-label="Order Charcoal Soap on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
             <article class="product" data-cat="soap">
@@ -556,9 +696,14 @@
               <div class="body">
                 <h3>Haldi Tulsi Soap</h3>
                 <p class="benefit">A golden bar made with haldi and fresh tulsi leaves.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Haldi%20Tulsi%20Soap." target="_blank" rel="noopener" aria-label="Order Haldi Tulsi Soap on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add Haldi Tulsi Soap to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Haldi%20Tulsi%20Soap." target="_blank" rel="noopener" aria-label="Order Haldi Tulsi Soap on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
             <article class="product" data-cat="soap">
@@ -568,9 +713,14 @@
               <div class="body">
                 <h3>Haldi Besan Soap</h3>
                 <p class="benefit">A traditional ubtan-inspired bar with haldi and besan.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Haldi%20Besan%20Soap." target="_blank" rel="noopener" aria-label="Order Haldi Besan Soap on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add Haldi Besan Soap to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Haldi%20Besan%20Soap." target="_blank" rel="noopener" aria-label="Order Haldi Besan Soap on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
             <article class="product" data-cat="soap">
@@ -580,9 +730,14 @@
               <div class="body">
                 <h3>Beet Soap</h3>
                 <p class="benefit">A deep pink bar made with beetroot.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Beet%20Soap." target="_blank" rel="noopener" aria-label="Order Beet Soap on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add Beet Soap to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Beet%20Soap." target="_blank" rel="noopener" aria-label="Order Beet Soap on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
             <article class="product" data-cat="soap">
@@ -592,9 +747,14 @@
               <div class="body">
                 <h3>Rice Potato Soap</h3>
                 <p class="benefit">A creamy, gentle bar made with rice and potato.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Rice%20Potato%20Soap." target="_blank" rel="noopener" aria-label="Order Rice Potato Soap on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add Rice Potato Soap to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Rice%20Potato%20Soap." target="_blank" rel="noopener" aria-label="Order Rice Potato Soap on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
             <article class="product" data-cat="soap">
@@ -604,9 +764,14 @@
               <div class="body">
                 <h3>Chandan Soap</h3>
                 <p class="benefit">A warm beige bar with the woody scent of chandan.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Chandan%20Soap." target="_blank" rel="noopener" aria-label="Order Chandan Soap on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add Chandan Soap to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Chandan%20Soap." target="_blank" rel="noopener" aria-label="Order Chandan Soap on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
             <article class="product" data-cat="soap">
@@ -616,9 +781,14 @@
               <div class="body">
                 <h3>Moringa Soap</h3>
                 <p class="benefit">A fresh green bar made with moringa leaves.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Moringa%20Soap." target="_blank" rel="noopener" aria-label="Order Moringa Soap on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add Moringa Soap to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Moringa%20Soap." target="_blank" rel="noopener" aria-label="Order Moringa Soap on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
             <article class="product" data-cat="soap">
@@ -628,9 +798,14 @@
               <div class="body">
                 <h3>Kesuda Soap</h3>
                 <p class="benefit">A bright orange bar made with kesuda flowers.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Kesuda%20Soap." target="_blank" rel="noopener" aria-label="Order Kesuda Soap on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add Kesuda Soap to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Kesuda%20Soap." target="_blank" rel="noopener" aria-label="Order Kesuda Soap on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
             <article class="product" data-cat="soap">
@@ -640,9 +815,14 @@
               <div class="body">
                 <h3>Multani Mitti Soap</h3>
                 <p class="benefit">A pale clay bar made with multani mitti.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Multani%20Mitti%20Soap." target="_blank" rel="noopener" aria-label="Order Multani Mitti Soap on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add Multani Mitti Soap to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Multani%20Mitti%20Soap." target="_blank" rel="noopener" aria-label="Order Multani Mitti Soap on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
             <article class="product" data-cat="other">
@@ -652,9 +832,14 @@
               <div class="body">
                 <h3>Hotel Soaps</h3>
                 <p class="benefit">Small handmade bars for hotels, guest houses and gifting.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Hotel%20Soaps." target="_blank" rel="noopener" aria-label="Order Hotel Soaps on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add Hotel Soaps to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Hotel%20Soaps." target="_blank" rel="noopener" aria-label="Order Hotel Soaps on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
             <article class="product" data-cat="other">
@@ -664,9 +849,14 @@
               <div class="body">
                 <h3>40+ Jadibuti Herbal Hair Oil &amp; Shampoo</h3>
                 <p class="benefit">Our herbal hair oil and shampoo, made with 40+ jadibuti.</p>
-                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%2040%2B%20Jadibuti%20Herbal%20Hair%20Oil%20and%20Shampoo." target="_blank" rel="noopener" aria-label="Order 40+ Jadibuti Herbal Hair Oil and Shampoo on WhatsApp">
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline add-cart" aria-label="Add 40+ Jadibuti Herbal Hair Oil and Shampoo to cart">
+                    <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="add-label">Add to Cart</span>
+                  </button>
+                  <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%2040%2B%20Jadibuti%20Herbal%20Hair%20Oil%20and%20Shampoo." target="_blank" rel="noopener" aria-label="Order 40+ Jadibuti Herbal Hair Oil and Shampoo on WhatsApp">
                   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
-                </a>
+                  </a>
+                </div>
               </div>
             </article>
           </div>
@@ -757,7 +947,7 @@
             <div class="step">
               <div class="n">2</div>
               <h3>Message us on WhatsApp</h3>
-              <p>Tap any order button, or write to us at 83477 28612.</p>
+              <p>Tap Order on a soap, or add soaps to your cart and send one message for everything.</p>
             </div>
             <div class="step">
               <div class="n">3</div>
@@ -806,6 +996,27 @@
         <p class="footer-credit">Made by <a href="https://visuark.vercel.app" target="_blank" rel="noopener">Visuark</a> with love.</p>
       </div>
     </footer>
+
+    <div class="cart-overlay" id="cartOverlay" hidden></div>
+    <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+      <div class="cart-head">
+        <h2 id="cartTitle">Your Cart</h2>
+        <button type="button" class="cart-close" id="cartClose" aria-label="Close cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="cart-body" id="cartBody">
+        <p class="cart-empty" id="cartEmpty">Your cart is empty.<br />Add a soap you like and order everything together on WhatsApp.</p>
+        <ul class="cart-items" id="cartItems"></ul>
+      </div>
+      <div class="cart-foot" id="cartFoot" hidden>
+        <p class="cart-note">Price aur delivery hum WhatsApp par confirm karenge.</p>
+        <a class="btn btn-wa cart-order" id="cartOrder" href="https://wa.me/918347728612" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg><span>Order on WhatsApp</span>
+        </a>
+        <button type="button" class="cart-continue" id="cartContinue">Continue shopping</button>
+      </div>
+    </aside>
 
     <a class="wa-float" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20your%20handmade%20soaps." target="_blank" rel="noopener" aria-label="Order on WhatsApp">
       <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="wa-label">Order on WhatsApp</span>
@@ -888,6 +1099,350 @@
           });
         }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
         els.forEach(function (el) { io.observe(el); });
+      })();
+      (function () {
+        /* Product order buttons: send the product photo with the message.
+           WhatsApp click-to-chat links cannot attach a photo, so on mobile
+           we use the Web Share API - the share sheet opens, the visitor
+           picks WhatsApp, and the photo + message go together.
+           Where file sharing is not supported (most desktops), the button's
+           href opens WhatsApp with the product name and photo link prefilled. */
+        var buttons = document.querySelectorAll("#productGrid .product a.btn-wa");
+        if (!buttons.length) return;
+        var canShareFiles = false;
+        try {
+          canShareFiles = !!(
+            navigator.share &&
+            navigator.canShare &&
+            typeof File !== "undefined" &&
+            window.fetch &&
+            navigator.canShare({ files: [new File([""], "soap.png", { type: "image/png" })] })
+          );
+        } catch (err) {
+          canShareFiles = false;
+        }
+        buttons.forEach(function (btn) {
+          var card = btn.closest(".product");
+          var nameEl = card ? card.querySelector("h3") : null;
+          var imgEl = card ? card.querySelector(".photo img") : null;
+          if (!nameEl || !imgEl) return;
+          var name = nameEl.textContent.trim().replace(/\s+/g, " ");
+          var imgUrl = imgEl.src;
+          var message = "Namaste, mujhe ye soap chahiye: " + name + ". Price aur delivery bata dijiye.";
+          /* Plain href fallback (also what desktop visitors get): WhatsApp
+             chat prefilled with the product name and the photo link. */
+          btn.href =
+            "https://wa.me/918347728612?text=" +
+            encodeURIComponent(message + "\nPhoto: " + imgUrl);
+          if (!canShareFiles) return;
+          var filePromise = null;
+          function loadFile() {
+            if (!filePromise) {
+              filePromise = fetch(imgUrl)
+                .then(function (res) {
+                  if (!res.ok) throw new Error("image fetch failed");
+                  return res.blob();
+                })
+                .then(function (blob) {
+                  var fileName = imgUrl.split("/").pop().split("?")[0] || "natural-ansh-soap.png";
+                  return new File([blob], fileName, { type: blob.type || "image/png" });
+                });
+              filePromise.catch(function () { filePromise = null; });
+            }
+            return filePromise;
+          }
+          /* Warm the image fetch on first touch/hover so the share sheet
+             opens immediately on tap. */
+          btn.addEventListener("pointerdown", loadFile, { passive: true });
+          btn.addEventListener("focus", loadFile);
+          btn.addEventListener("click", function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            if (btn.classList.contains("is-sharing")) return;
+            btn.classList.add("is-sharing");
+            loadFile()
+              .then(function (file) {
+                var data = { files: [file], text: message, title: "Natural Ansh - " + name };
+                if (!navigator.canShare(data)) throw new Error("file share unsupported");
+                return navigator.share(data);
+              })
+              .catch(function (err) {
+                if (err && err.name === "AbortError") return; /* visitor closed the share sheet */
+                var win = window.open(btn.href, "_blank", "noopener");
+                if (!win) window.location.assign(btn.href);
+              })
+              .then(function () {
+                btn.classList.remove("is-sharing");
+              });
+          });
+        });
+      })();
+      (function () {
+        /* Cart: add soaps, adjust quantities, order everything together
+           in one WhatsApp message (photos attached via Web Share where
+           supported, otherwise a prefilled wa.me list). */
+        var cartBtn = document.getElementById("cartBtn");
+        var badge = document.getElementById("cartBadge");
+        var drawer = document.getElementById("cartDrawer");
+        var overlay = document.getElementById("cartOverlay");
+        var itemsEl = document.getElementById("cartItems");
+        var emptyEl = document.getElementById("cartEmpty");
+        var footEl = document.getElementById("cartFoot");
+        var orderBtn = document.getElementById("cartOrder");
+        var addBtns = document.querySelectorAll("#productGrid .add-cart");
+        if (!cartBtn || !drawer || !addBtns.length) return;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var canShareFiles = false;
+        try {
+          canShareFiles = !!(
+            navigator.share &&
+            navigator.canShare &&
+            typeof File !== "undefined" &&
+            window.fetch &&
+            navigator.canShare({ files: [new File([""], "soap.png", { type: "image/png" })] })
+          );
+        } catch (err) {
+          canShareFiles = false;
+        }
+        var cart = new Map(); /* name -> { name, img, qty } */
+        var inFlight = 0; /* fly-to-cart animations still running */
+
+        function totalQty() {
+          var n = 0;
+          cart.forEach(function (item) { n += item.qty; });
+          return n;
+        }
+        function orderMessage() {
+          var lines = ["Namaste, mujhe ye order karna hai:"];
+          var i = 1;
+          cart.forEach(function (item) {
+            lines.push(i + ". " + item.name + " x" + item.qty);
+            i++;
+          });
+          lines.push("Price aur delivery bata dijiye.");
+          return lines.join("\n");
+        }
+        function renderBadge(bump) {
+          var shown = Math.max(0, totalQty() - inFlight);
+          badge.textContent = shown;
+          badge.hidden = shown === 0;
+          cartBtn.setAttribute(
+            "aria-label",
+            shown === 0 ? "Open cart" : "Open cart, " + shown + (shown === 1 ? " item" : " items")
+          );
+          if (bump && shown > 0) {
+            badge.classList.remove("bump");
+            cartBtn.classList.remove("pulse");
+            void badge.offsetWidth;
+            badge.classList.add("bump");
+            cartBtn.classList.add("pulse");
+          }
+        }
+        function renderCart() {
+          itemsEl.innerHTML = "";
+          cart.forEach(function (item) {
+            var li = document.createElement("li");
+            li.className = "cart-item";
+            var thumb = document.createElement("img");
+            thumb.className = "cart-thumb";
+            thumb.src = item.img;
+            thumb.alt = item.name;
+            var main = document.createElement("div");
+            main.className = "cart-item-main";
+            var nameEl = document.createElement("div");
+            nameEl.className = "cart-item-name";
+            nameEl.textContent = item.name;
+            var row = document.createElement("div");
+            row.className = "cart-item-row";
+            var qty = document.createElement("span");
+            qty.className = "qty";
+            var minus = document.createElement("button");
+            minus.type = "button";
+            minus.textContent = "−";
+            minus.setAttribute("aria-label", "Decrease quantity of " + item.name);
+            minus.addEventListener("click", function () { changeQty(item.name, -1); });
+            var n = document.createElement("span");
+            n.className = "qty-n";
+            n.textContent = item.qty;
+            n.setAttribute("aria-label", "Quantity " + item.qty);
+            var plus = document.createElement("button");
+            plus.type = "button";
+            plus.textContent = "+";
+            plus.setAttribute("aria-label", "Increase quantity of " + item.name);
+            plus.addEventListener("click", function () { changeQty(item.name, 1); });
+            qty.appendChild(minus);
+            qty.appendChild(n);
+            qty.appendChild(plus);
+            var remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "cart-remove";
+            remove.textContent = "Remove";
+            remove.setAttribute("aria-label", "Remove " + item.name + " from cart");
+            remove.addEventListener("click", function () {
+              cart.delete(item.name);
+              renderCart();
+              renderBadge(false);
+            });
+            row.appendChild(qty);
+            row.appendChild(remove);
+            main.appendChild(nameEl);
+            main.appendChild(row);
+            li.appendChild(thumb);
+            li.appendChild(main);
+            itemsEl.appendChild(li);
+          });
+          var empty = cart.size === 0;
+          emptyEl.hidden = !empty;
+          footEl.hidden = empty;
+          if (!empty) {
+            orderBtn.href =
+              "https://wa.me/918347728612?text=" + encodeURIComponent(orderMessage());
+          }
+        }
+        function changeQty(name, delta) {
+          var item = cart.get(name);
+          if (!item) return;
+          item.qty += delta;
+          if (item.qty <= 0) cart.delete(name);
+          renderCart();
+          renderBadge(false);
+        }
+        function flyToCart(imgEl) {
+          if (reduced || !imgEl || !imgEl.animate) {
+            renderBadge(true);
+            return;
+          }
+          var from = imgEl.getBoundingClientRect();
+          var to = cartBtn.getBoundingClientRect();
+          if (!from.width || !to.width) {
+            renderBadge(true);
+            return;
+          }
+          inFlight++;
+          renderBadge(false);
+          var clone = document.createElement("img");
+          clone.src = imgEl.src;
+          clone.alt = "";
+          clone.className = "fly-img";
+          clone.style.left = from.left + "px";
+          clone.style.top = from.top + "px";
+          clone.style.width = from.width + "px";
+          clone.style.height = from.height + "px";
+          document.body.appendChild(clone);
+          var dx = to.left + to.width / 2 - (from.left + from.width / 2);
+          var dy = to.top + to.height / 2 - (from.top + from.height / 2);
+          var anim = clone.animate(
+            [
+              { transform: "translate(0, 0) scale(1)", opacity: 1 },
+              {
+                transform:
+                  "translate(" + dx * 0.55 + "px, " + (dy * 0.55 - 70) + "px) scale(.45)",
+                opacity: .95,
+                offset: .55
+              },
+              { transform: "translate(" + dx + "px, " + dy + "px) scale(.08)", opacity: .25 }
+            ],
+            { duration: 720, easing: "cubic-bezier(.22,.61,.36,1)" }
+          );
+          function done() {
+            clone.remove();
+            inFlight = Math.max(0, inFlight - 1);
+            renderBadge(true);
+          }
+          anim.onfinish = done;
+          anim.oncancel = done;
+        }
+        addBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var card = btn.closest(".product");
+            var nameEl = card ? card.querySelector("h3") : null;
+            var imgEl = card ? card.querySelector(".photo img") : null;
+            if (!nameEl || !imgEl) return;
+            var name = nameEl.textContent.trim().replace(/\s+/g, " ");
+            var item = cart.get(name);
+            if (item) item.qty++;
+            else cart.set(name, { name: name, img: imgEl.src, qty: 1 });
+            renderCart();
+            var label = btn.querySelector(".add-label");
+            if (label && !btn.classList.contains("added")) {
+              var original = label.textContent;
+              label.textContent = "Added";
+              btn.classList.add("added");
+              setTimeout(function () {
+                label.textContent = original;
+                btn.classList.remove("added");
+              }, 1200);
+            }
+            flyToCart(imgEl);
+          });
+        });
+
+        var lastFocus = null;
+        function openCart() {
+          lastFocus = document.activeElement;
+          renderCart();
+          overlay.hidden = false;
+          requestAnimationFrame(function () {
+            overlay.classList.add("open");
+            drawer.classList.add("open");
+          });
+          drawer.setAttribute("aria-hidden", "false");
+          document.body.classList.add("no-scroll");
+          document.getElementById("cartClose").focus();
+        }
+        function closeCart() {
+          overlay.classList.remove("open");
+          drawer.classList.remove("open");
+          drawer.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("no-scroll");
+          setTimeout(function () { overlay.hidden = true; }, reduced ? 0 : 320);
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        cartBtn.addEventListener("click", openCart);
+        document.getElementById("cartClose").addEventListener("click", closeCart);
+        document.getElementById("cartContinue").addEventListener("click", closeCart);
+        overlay.addEventListener("click", closeCart);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && drawer.classList.contains("open")) closeCart();
+        });
+
+        orderBtn.addEventListener("click", function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          if (!canShareFiles || cart.size === 0) return; /* href fallback: wa.me list */
+          e.preventDefault();
+          if (orderBtn.classList.contains("is-sharing")) return;
+          orderBtn.classList.add("is-sharing");
+          var message = orderMessage();
+          var items = Array.from(cart.values());
+          Promise.all(
+            items.map(function (item) {
+              return fetch(item.img)
+                .then(function (res) {
+                  if (!res.ok) throw new Error("image fetch failed");
+                  return res.blob();
+                })
+                .then(function (blob) {
+                  var fileName = item.img.split("/").pop().split("?")[0] || "natural-ansh-soap.png";
+                  return new File([blob], fileName, { type: blob.type || "image/png" });
+                });
+            })
+          )
+            .then(function (files) {
+              var data = { files: files, text: message, title: "Natural Ansh order" };
+              if (!navigator.canShare(data)) throw new Error("file share unsupported");
+              return navigator.share(data);
+            })
+            .catch(function (err) {
+              if (err && err.name === "AbortError") return;
+              var win = window.open(orderBtn.href, "_blank", "noopener");
+              if (!win) window.location.assign(orderBtn.href);
+            })
+            .then(function () {
+              orderBtn.classList.remove("is-sharing");
+            });
+        });
+        renderCart();
+        renderBadge(false);
       })();
     </script>
   </body>
