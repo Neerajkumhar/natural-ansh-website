@@ -420,6 +420,126 @@
       }
       .cart-continue:hover { text-decoration: underline; }
 
+
+      /* ---------- product detail ---------- */
+      .product { cursor: pointer; }
+      .product .photo img { transition: transform .35s ease; }
+      .product:hover .photo img { transform: scale(1.04); }
+      .product h3 { transition: color .2s ease; }
+      .product:hover h3 { color: var(--green-dark); }
+      .detail-overlay {
+        position: fixed; inset: 0; z-index: 85; overflow-y: auto; overscroll-behavior: contain;
+        background: rgba(255, 255, 255, .82);
+        -webkit-backdrop-filter: saturate(180%) blur(24px);
+        backdrop-filter: saturate(180%) blur(24px);
+        opacity: 0; visibility: hidden; transform: translateY(14px);
+        transition: opacity .32s ease, transform .32s ease, visibility 0s linear .32s;
+      }
+      .detail-overlay.open { opacity: 1; visibility: visible; transform: none; transition: opacity .32s ease, transform .32s ease; }
+      .detail-topbar {
+        position: sticky; top: 0; z-index: 5;
+        background: rgba(251, 251, 253, .78);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid var(--line);
+      }
+      .detail-topbar .wrap { display: flex; align-items: center; gap: 14px; padding-block: 12px; }
+      .detail-back {
+        display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 10px 18px 10px 13px;
+        font-family: var(--sans); font-size: 16px; font-weight: 500; letter-spacing: -.01em; color: var(--green);
+        background: var(--glass-grey); border: 1px solid var(--line); border-radius: 980px; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .detail-back:hover, .detail-back:active { background: var(--green-tint); }
+      .detail-back svg { width: 19px; height: 19px; }
+      .detail-topbar .detail-crumb { color: var(--grey); font-size: 15px; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .detail-cart-btn { margin-left: auto; }
+      .detail-main { padding-block: 44px 72px; }
+      .detail-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 52px; align-items: start; }
+      .detail-visual {
+        border-radius: 32px; padding: 34px;
+        background: radial-gradient(ellipse 68% 62% at 50% 52%, rgba(233, 244, 236, .95), rgba(245, 245, 247, .55) 78%);
+        border: 1px solid rgba(0, 0, 0, .05);
+        box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .95);
+      }
+      .detail-visual img { width: 100%; height: auto; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .17)); }
+      .detail-info .kicker { margin-bottom: 10px; }
+      .detail-info h2 { font-size: clamp(38px, 4.6vw, 54px); }
+      .detail-desc { color: var(--grey); font-size: 19px; line-height: 1.55; letter-spacing: -.01em; margin-top: 16px; }
+      .detail-block { margin-top: 30px; }
+      .detail-block h3 { font-size: 19px; font-weight: 600; margin-bottom: 12px; }
+      .detail-block p { color: var(--grey); font-size: 16.5px; line-height: 1.6; }
+      .ingredient-chips { display: flex; flex-wrap: wrap; gap: 9px; list-style: none; margin: 0; padding: 0; }
+      .ingredient-chips li {
+        padding: 9px 16px; border-radius: 980px; font-size: 15px; font-weight: 500; color: var(--green-dark);
+        background: var(--green-tint); border: 1px solid rgba(23, 114, 69, .14);
+      }
+      .benefit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+      .benefit-list li { display: flex; gap: 11px; align-items: flex-start; color: var(--ink); font-size: 16.5px; line-height: 1.5; }
+      .benefit-list svg { width: 22px; height: 22px; flex: none; color: var(--green); margin-top: 1px; }
+      .detail-buy {
+        margin-top: 36px; padding: 24px; border-radius: 24px;
+        background: var(--glass-grey); border: 1px solid var(--line);
+        -webkit-backdrop-filter: saturate(180%) blur(16px);
+        backdrop-filter: saturate(180%) blur(16px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+      }
+      .detail-qty-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      .detail-qty-row .qty-label { font-size: 17px; font-weight: 600; }
+      .qty-lg { padding: 4px; background: #fff; }
+      .qty-lg button { width: 46px; height: 46px; font-size: 23px; }
+      .qty-lg button:hover, .qty-lg button:active { background: var(--green-tint); }
+      .qty-lg .qty-n { min-width: 38px; font-size: 18px; }
+      .detail-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+      .detail-actions .btn { width: 100%; min-height: 54px; font-size: 16.5px; padding: 13px 16px; }
+      .detail-actions .btn.is-sharing { opacity: .72; }
+      .detail-add.added { background: var(--green-tint); color: var(--green-dark); }
+      .detail-note { color: var(--grey); font-size: 14.5px; text-align: center; margin-top: 16px; }
+      .detail-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+      .detail-card {
+        padding: 26px 28px; border-radius: 24px; min-width: 0;
+        background: var(--glass); border: 1px solid var(--glass-border);
+        -webkit-backdrop-filter: saturate(180%) blur(16px);
+        backdrop-filter: saturate(180%) blur(16px);
+        box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .9);
+      }
+      .detail-card h3 { font-size: 19px; font-weight: 600; margin-bottom: 10px; }
+      .detail-card p { color: var(--grey); font-size: 16px; line-height: 1.6; }
+      .related { margin-top: 64px; }
+      .related h3 { font-size: clamp(28px, 3.4vw, 38px); text-align: center; }
+      .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 30px; }
+      .related-card {
+        text-align: left; font-family: var(--sans); cursor: pointer; min-width: 0;
+        padding: 16px 18px 20px; border-radius: 22px; color: var(--ink);
+        background: linear-gradient(180deg, rgba(245, 245, 247, .88), rgba(245, 245, 247, .55));
+        border: 1px solid rgba(0, 0, 0, .05);
+        box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .95);
+        transition: transform .25s ease, box-shadow .25s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .related-card:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(0, 0, 0, .11), inset 0 1px 0 rgba(255, 255, 255, .95); }
+      .related-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .15)); }
+      .related-card .r-name { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; margin-top: 12px; }
+      .related-card .r-link { display: block; font-size: 14.5px; font-weight: 500; color: var(--green); margin-top: 5px; }
+      @media (max-width: 900px) {
+        .detail-grid { grid-template-columns: 1fr; gap: 30px; }
+        .detail-visual { padding: 22px; }
+        .related-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 640px) {
+        .detail-main { padding-block: 26px calc(56px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .detail-topbar .detail-crumb { display: none; }
+        .detail-info h2 { font-size: clamp(34px, 10vw, 42px); }
+        .detail-desc { font-size: 17.5px; }
+        .detail-actions { grid-template-columns: 1fr; }
+        .detail-two { grid-template-columns: 1fr; gap: 14px; }
+        .detail-buy { padding: 20px; }
+        .related { margin-top: 48px; }
+        .related-grid { gap: 13px; }
+        .related-card { padding: 12px 14px 16px; border-radius: 19px; }
+        .related-card .r-name { font-size: 15.5px; }
+      }
+
       /* ---------- responsive ---------- */
       @media (max-width: 1020px) {
         nav.main { display: none; }
@@ -612,7 +732,7 @@
           <div class="section-head">
             <span class="kicker">01 · Our Products</span>
             <h2>Every bar we make, in one place</h2>
-            <p>All 14 products from our Jamnagar workshop, starting with the four best sellers our customers ask for first. Add soaps to your cart and order them together, or tap Order on a single product and its photo goes with your WhatsApp message. We will confirm the price and delivery with you on chat.</p>
+            <p>All 14 products from our Jamnagar workshop, starting with the four best sellers our customers ask for first. Tap any product to see its details. Add soaps to your cart and order them together, or tap Order on a single product and its photo goes with your WhatsApp message. We will confirm the price and delivery with you on chat.</p>
           </div>
           <div class="filters" role="group" aria-label="Filter products">
             <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All products <span>14</span></button>
@@ -1018,6 +1138,76 @@
       </div>
     </aside>
 
+
+    <div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailName" aria-hidden="true">
+      <div class="detail-topbar">
+        <div class="wrap">
+          <button type="button" class="detail-back" id="detailBack">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+            Back to products
+          </button>
+          <span class="detail-crumb" id="detailCrumb"></span>
+          <button type="button" class="cart-btn detail-cart-btn" id="detailCartBtn" aria-label="Open cart">
+            <svg aria-hidden="true"><use href="#i-bag"/></svg><span>Cart</span>
+            <span class="cart-badge" id="detailCartBadge" hidden>0</span>
+          </button>
+        </div>
+      </div>
+      <div class="wrap detail-main">
+        <div class="detail-grid">
+          <div class="detail-visual">
+            <img id="detailImg" src="assets/img19.webp" alt="" />
+          </div>
+          <div class="detail-info">
+            <span class="kicker" id="detailKicker">Handmade Soap</span>
+            <h2 id="detailName">Neem Soap</h2>
+            <p class="detail-desc" id="detailDesc"></p>
+            <div class="detail-block">
+              <h3>Key ingredients</h3>
+              <ul class="ingredient-chips" id="detailIngredients"></ul>
+            </div>
+            <div class="detail-block">
+              <h3>Why you will like it</h3>
+              <ul class="benefit-list" id="detailBenefits"></ul>
+            </div>
+            <div class="detail-buy">
+              <div class="detail-qty-row">
+                <span class="qty-label" id="detailQtyLabel">Quantity</span>
+                <span class="qty qty-lg" role="group" aria-labelledby="detailQtyLabel">
+                  <button type="button" id="detailMinus" aria-label="Decrease quantity">−</button>
+                  <span class="qty-n" id="detailQty">1</span>
+                  <button type="button" id="detailPlus" aria-label="Increase quantity">+</button>
+                </span>
+              </div>
+              <div class="detail-actions">
+                <button type="button" class="btn btn-outline detail-add" id="detailAdd">
+                  <svg aria-hidden="true"><use href="#i-bag"/></svg><span id="detailAddLabel">Add to Cart</span>
+                </button>
+                <a class="btn btn-wa" id="detailOrder" href="https://wa.me/918347728612" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span>Order on WhatsApp</span>
+                </a>
+              </div>
+              <p class="detail-note">Price aur delivery hum WhatsApp par confirm karenge.</p>
+            </div>
+          </div>
+        </div>
+        <div class="detail-two">
+          <div class="detail-card">
+            <h3>How to use</h3>
+            <p id="detailUse"></p>
+          </div>
+          <div class="detail-card">
+            <h3>Who it is for</h3>
+            <p id="detailWho"></p>
+          </div>
+        </div>
+        <div class="related">
+          <h3>You may also like</h3>
+          <div class="related-grid" id="relatedGrid"></div>
+        </div>
+      </div>
+    </div>
+
     <a class="wa-float" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20your%20handmade%20soaps." target="_blank" rel="noopener" aria-label="Order on WhatsApp">
       <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="wa-label">Order on WhatsApp</span>
     </a>
@@ -1352,6 +1542,18 @@
           anim.onfinish = done;
           anim.oncancel = done;
         }
+        function addToCart(name, img, qty, flyImgEl) {
+          var item = cart.get(name);
+          if (item) item.qty += qty;
+          else cart.set(name, { name: name, img: img, qty: qty });
+          renderCart();
+          flyToCart(flyImgEl);
+        }
+        window.NaturalAnshCart = {
+          add: addToCart,
+          totalQty: totalQty,
+          open: function () { openCart(); }
+        };
         addBtns.forEach(function (btn) {
           btn.addEventListener("click", function () {
             var card = btn.closest(".product");
@@ -1443,6 +1645,327 @@
         });
         renderCart();
         renderBadge(false);
+      })();
+      (function () {
+        /* Product detail view: tap a product card to open its details -
+           big image, ingredients, benefits, quantity, add to cart,
+           order on WhatsApp, and related products. */
+        var overlay = document.getElementById("detailOverlay");
+        var cards = Array.prototype.slice.call(document.querySelectorAll("#productGrid .product"));
+        if (!overlay || !cards.length) return;
+        var SOAP_USE = "Wet your skin, work the bar into a gentle lather between your palms or directly on the skin, massage softly, then rinse well. Keep the bar on a dry, draining soap dish between uses so it lasts longer.";
+        var HANDMADE = ["Handmade in Jamnagar", "100% chemical-free"];
+        var DETAILS = {
+          "Neem Soap": {
+            kind: "Handmade Soap",
+            desc: "Our fresh green everyday bar, made with neem leaves - a plant Indian homes have trusted for generations. It gives a clean, fresh-feeling wash without any harsh chemicals.",
+            ingredients: ["Neem leaves"].concat(HANDMADE),
+            benefits: ["Fresh, clean-feeling wash for everyday use", "Made with real neem leaves", "Gentle enough for daily bathing"],
+            use: SOAP_USE,
+            who: "For anyone who wants a simple, fresh everyday soap, and for those who like the clean feel of neem in their bath."
+          },
+          "D Tan Soap": {
+            kind: "Handmade Soap",
+            desc: "Our warm golden bar for skin that spends a lot of time in the sun. Made for the daily wash after a long day outdoors, it helps wash away dirt, sweat and dullness.",
+            ingredients: ["Turmeric (haldi)"].concat(HANDMADE),
+            benefits: ["Made for sun-exposed skin", "Washes away daily dirt and dullness", "Warm, earthy golden bar"],
+            use: SOAP_USE,
+            who: "For people who work or travel outdoors a lot and want a good cleansing wash at the end of the day."
+          },
+          "Rose Soap": {
+            kind: "Handmade Soap",
+            desc: "A soft pink bar with the gentle scent of roses. A small everyday luxury - a calm, pleasant wash that leaves skin feeling soft and fresh.",
+            ingredients: ["Rose petals"].concat(HANDMADE),
+            benefits: ["Soft, gentle rose fragrance", "Pleasant, calming bath experience", "Leaves skin feeling soft and fresh"],
+            use: SOAP_USE,
+            who: "For those who love a mild floral fragrance and a gentle, relaxing bath."
+          },
+          "Charcoal Soap": {
+            kind: "Handmade Soap",
+            desc: "A deep black bar made with charcoal, for a thorough, fresh-feeling wash. A favourite after workouts, travel and long dusty days.",
+            ingredients: ["Charcoal"].concat(HANDMADE),
+            benefits: ["Deep, thorough-feeling cleanse", "Great after workouts and travel", "Fresh, clean finish"],
+            use: SOAP_USE,
+            who: "For those who like a strong, fresh-feeling wash, especially after exercise or a day out in dust and heat."
+          },
+          "Haldi Tulsi Soap": {
+            kind: "Handmade Soap",
+            desc: "A golden bar made with haldi and fresh tulsi leaves - two ingredients at the heart of traditional Indian home care, brought together in one handmade bar.",
+            ingredients: ["Haldi (turmeric)", "Tulsi leaves"].concat(HANDMADE),
+            benefits: ["Traditional haldi and tulsi combination", "Warm, earthy, herbal feel", "Gentle everyday cleansing"],
+            use: SOAP_USE,
+            who: "For those who prefer traditional herbal ingredients in their daily bath."
+          },
+          "Haldi Besan Soap": {
+            kind: "Handmade Soap",
+            desc: "A traditional ubtan-inspired bar with haldi and besan, the way grandmothers made it at home. A warm, grainy-feeling wash that leaves skin feeling clean and smooth.",
+            ingredients: ["Haldi (turmeric)", "Besan (gram flour)"].concat(HANDMADE),
+            benefits: ["Inspired by the traditional ubtan", "Leaves skin feeling clean and smooth", "Familiar, homely ingredients"],
+            use: SOAP_USE,
+            who: "For those who grew up with haldi-besan ubtan and want that same homely wash in a bar."
+          },
+          "Beet Soap": {
+            kind: "Handmade Soap",
+            desc: "A deep pink bar made with beetroot, coloured by the vegetable itself. A cheerful, gentle bar for the everyday bath.",
+            ingredients: ["Beetroot"].concat(HANDMADE),
+            benefits: ["Natural deep pink colour from beetroot", "Gentle everyday cleansing", "Fun, colourful bar for the family"],
+            use: SOAP_USE,
+            who: "For anyone who likes a colourful, natural bar and a gentle daily wash."
+          },
+          "Rice Potato Soap": {
+            kind: "Handmade Soap",
+            desc: "A creamy, gentle bar made with rice and potato - simple kitchen ingredients known for their soft, soothing feel on skin.",
+            ingredients: ["Rice", "Potato"].concat(HANDMADE),
+            benefits: ["Creamy, gentle lather", "Soft, soothing feel", "Mild bar for daily use"],
+            use: SOAP_USE,
+            who: "For those who prefer a mild, creamy bar and a soft-feeling wash."
+          },
+          "Chandan Soap": {
+            kind: "Handmade Soap",
+            desc: "A warm beige bar with the woody scent of chandan (sandalwood). Calm and classic - the fragrance of temple mornings and old Indian homes.",
+            ingredients: ["Chandan (sandalwood)"].concat(HANDMADE),
+            benefits: ["Calm, woody sandalwood fragrance", "Classic, timeless feel", "Gentle everyday cleansing"],
+            use: SOAP_USE,
+            who: "For those who love the calm, woody scent of sandalwood in their bath."
+          },
+          "Moringa Soap": {
+            kind: "Handmade Soap",
+            desc: "A fresh green bar made with moringa leaves, from the drumstick tree that grows in so many Indian courtyards. A clean, green, everyday wash.",
+            ingredients: ["Moringa leaves"].concat(HANDMADE),
+            benefits: ["Made with real moringa leaves", "Fresh green, herbal feel", "Gentle daily cleansing"],
+            use: SOAP_USE,
+            who: "For those who like green, herbal bars and simple natural ingredients."
+          },
+          "Kesuda Soap": {
+            kind: "Handmade Soap",
+            desc: "A bright orange bar made with kesuda flowers, the flame-of-the-forest blooms of spring. A cheerful bar with a story from the Indian countryside.",
+            ingredients: ["Kesuda flowers"].concat(HANDMADE),
+            benefits: ["Made with kesuda flowers", "Bright, cheerful natural colour", "Gentle everyday wash"],
+            use: SOAP_USE,
+            who: "For those who enjoy traditional flowers and a bright, happy bar in the bath."
+          },
+          "Multani Mitti Soap": {
+            kind: "Handmade Soap",
+            desc: "A pale clay bar made with multani mitti, the fuller's earth Indian homes have used in face packs for generations. It gives a clean, matte-feeling wash.",
+            ingredients: ["Multani mitti (fuller's earth)"].concat(HANDMADE),
+            benefits: ["Made with traditional multani mitti clay", "Clean, matte-feeling finish", "Good wash for hot, humid days"],
+            use: SOAP_USE,
+            who: "For those who like the clean, matte feel of clay, especially in summer."
+          },
+          "Hotel Soaps": {
+            kind: "For Hotels & Gifting",
+            desc: "Small handmade bars in natural colours, made for hotels, guest houses and gifting. The same chemical-free, handmade quality in a guest-friendly size.",
+            ingredients: ["Natural handmade soap"].concat(HANDMADE),
+            benefits: ["Guest-friendly small size", "Natural colours, handmade look", "Bulk orders welcome"],
+            use: "Place one bar in each guest bathroom or gift hamper. For bulk quantities, message us on WhatsApp and we will work out the details with you.",
+            who: "For hotels, guest houses, homestays, wedding favours and gift hampers."
+          },
+          "40+ Jadibuti Herbal Hair Oil & Shampoo": {
+            kind: "Hair Care",
+            desc: "Our herbal hair care, made with 40+ jadibuti (traditional herbs) - the kind of slow, home-style hair care that Indian families have passed down for generations.",
+            ingredients: ["40+ jadibuti (herbs)", "Amla", "Curry leaves", "Hibiscus"].concat(HANDMADE),
+            benefits: ["Made with 40+ traditional herbs", "Home-style herbal hair care", "Chemical-free, like everything we make"],
+            use: "Massage a small amount into the scalp and hair, leave it on for a while, then wash as usual. Message us on WhatsApp if you want to know more about how to use it.",
+            who: "For those who prefer traditional herbal hair care over chemical products."
+          }
+        };
+        var products = cards.map(function (card) {
+          var name = card.querySelector("h3").textContent.trim().replace(/\s+/g, " ");
+          var img = card.querySelector(".photo img");
+          return {
+            card: card, name: name, img: img.src, alt: img.alt,
+            cat: card.getAttribute("data-cat") || "",
+            detail: DETAILS[name] || {
+              kind: "Handmade Soap",
+              desc: card.querySelector(".benefit").textContent.trim(),
+              ingredients: HANDMADE.slice(),
+              benefits: ["Handmade in Jamnagar", "100% chemical-free"],
+              use: SOAP_USE,
+              who: "For anyone who wants a pure, handmade, chemical-free wash."
+            }
+          };
+        });
+        var els = {
+          crumb: document.getElementById("detailCrumb"),
+          img: document.getElementById("detailImg"),
+          kicker: document.getElementById("detailKicker"),
+          name: document.getElementById("detailName"),
+          desc: document.getElementById("detailDesc"),
+          ingredients: document.getElementById("detailIngredients"),
+          benefits: document.getElementById("detailBenefits"),
+          use: document.getElementById("detailUse"),
+          who: document.getElementById("detailWho"),
+          qty: document.getElementById("detailQty"),
+          minus: document.getElementById("detailMinus"),
+          plus: document.getElementById("detailPlus"),
+          add: document.getElementById("detailAdd"),
+          addLabel: document.getElementById("detailAddLabel"),
+          order: document.getElementById("detailOrder"),
+          related: document.getElementById("relatedGrid"),
+          back: document.getElementById("detailBack"),
+          cartBtn: document.getElementById("detailCartBtn"),
+          cartBadge: document.getElementById("detailCartBadge")
+        };
+        var current = null;
+        var qty = 1;
+        var lastFocus = null;
+        var canShareFiles = false;
+        try {
+          canShareFiles = !!(
+            navigator.share && navigator.canShare && typeof File !== "undefined" && window.fetch &&
+            navigator.canShare({ files: [new File([""], "soap.png", { type: "image/png" })] })
+          );
+        } catch (err) { canShareFiles = false; }
+
+        function syncCartBadge() {
+          var n = window.NaturalAnshCart ? window.NaturalAnshCart.totalQty() : 0;
+          els.cartBadge.textContent = n;
+          els.cartBadge.hidden = n === 0;
+          els.cartBtn.setAttribute("aria-label", n === 0 ? "Open cart" : "Open cart, " + n + (n === 1 ? " item" : " items"));
+        }
+        function orderMessage() {
+          return "Namaste, mujhe ye chahiye: " + current.name + " x" + qty + ". Price aur delivery bata dijiye.";
+        }
+        function syncOrder() {
+          els.qty.textContent = qty;
+          els.order.href = "https://wa.me/918347728612?text=" +
+            encodeURIComponent(orderMessage() + "\nPhoto: " + current.img);
+        }
+        function renderRelated() {
+          els.related.innerHTML = "";
+          var others = products.filter(function (p) { return p !== current; });
+          var sameCat = others.filter(function (p) {
+            return p.cat.split(" ").some(function (c) { return c && c !== "best" && current.cat.split(" ").indexOf(c) !== -1; });
+          });
+          var rest = others.filter(function (p) { return sameCat.indexOf(p) === -1; });
+          sameCat.concat(rest).slice(0, 4).forEach(function (p) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "related-card";
+            b.setAttribute("aria-label", "View details of " + p.name);
+            var im = document.createElement("img");
+            im.src = p.img; im.alt = ""; im.loading = "lazy";
+            var nm = document.createElement("span");
+            nm.className = "r-name"; nm.textContent = p.name;
+            var lk = document.createElement("span");
+            lk.className = "r-link"; lk.textContent = "View details";
+            b.appendChild(im); b.appendChild(nm); b.appendChild(lk);
+            b.addEventListener("click", function () { show(p); });
+            els.related.appendChild(b);
+          });
+        }
+        function show(p) {
+          current = p;
+          qty = 1;
+          els.crumb.textContent = p.name;
+          els.img.src = p.img;
+          els.img.alt = p.alt;
+          els.kicker.textContent = p.detail.kind;
+          els.name.textContent = p.name;
+          els.desc.textContent = p.detail.desc;
+          els.ingredients.innerHTML = "";
+          p.detail.ingredients.forEach(function (ing) {
+            var li = document.createElement("li");
+            li.textContent = ing;
+            els.ingredients.appendChild(li);
+          });
+          els.benefits.innerHTML = "";
+          p.detail.benefits.forEach(function (ben) {
+            var li = document.createElement("li");
+            li.innerHTML = '<svg aria-hidden="true"><use href="#i-check"/></svg>';
+            var span = document.createElement("span");
+            span.textContent = ben;
+            li.appendChild(span);
+            els.benefits.appendChild(li);
+          });
+          els.use.textContent = p.detail.use;
+          els.who.textContent = p.detail.who;
+          els.addLabel.textContent = "Add to Cart";
+          els.add.classList.remove("added");
+          syncOrder();
+          renderRelated();
+          syncCartBadge();
+          overlay.scrollTop = 0;
+        }
+        function open(p) {
+          lastFocus = document.activeElement;
+          show(p);
+          overlay.classList.add("open");
+          overlay.setAttribute("aria-hidden", "false");
+          document.body.classList.add("no-scroll");
+          els.back.focus();
+        }
+        function close() {
+          overlay.classList.remove("open");
+          overlay.setAttribute("aria-hidden", "true");
+          if (!document.getElementById("cartDrawer").classList.contains("open")) {
+            document.body.classList.remove("no-scroll");
+          }
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        products.forEach(function (p) {
+          p.card.addEventListener("click", function (e) {
+            if (e.target.closest("a, button")) return;
+            open(p);
+          });
+          var photo = p.card.querySelector(".photo img");
+          photo.setAttribute("tabindex", "0");
+          photo.setAttribute("role", "button");
+          photo.setAttribute("aria-label", "View " + p.name + " details");
+          photo.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(p); }
+          });
+        });
+        els.back.addEventListener("click", close);
+        els.cartBtn.addEventListener("click", function () {
+          if (window.NaturalAnshCart) window.NaturalAnshCart.open();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && overlay.classList.contains("open") &&
+              !document.getElementById("cartDrawer").classList.contains("open")) close();
+        });
+        els.minus.addEventListener("click", function () { if (qty > 1) { qty--; syncOrder(); } });
+        els.plus.addEventListener("click", function () { if (qty < 99) { qty++; syncOrder(); } });
+        els.add.addEventListener("click", function () {
+          if (!current || !window.NaturalAnshCart) return;
+          window.NaturalAnshCart.add(current.name, current.img, qty, els.img);
+          if (!els.add.classList.contains("added")) {
+            els.addLabel.textContent = "Added to Cart";
+            els.add.classList.add("added");
+            setTimeout(function () {
+              els.addLabel.textContent = "Add to Cart";
+              els.add.classList.remove("added");
+            }, 1400);
+          }
+          setTimeout(syncCartBadge, 780);
+        });
+        els.order.addEventListener("click", function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          if (!canShareFiles || !current) return; /* href fallback: wa.me with photo link */
+          e.preventDefault();
+          if (els.order.classList.contains("is-sharing")) return;
+          els.order.classList.add("is-sharing");
+          var message = orderMessage();
+          var img = current.img;
+          fetch(img)
+            .then(function (res) {
+              if (!res.ok) throw new Error("image fetch failed");
+              return res.blob();
+            })
+            .then(function (blob) {
+              var fileName = img.split("/").pop().split("?")[0] || "natural-ansh-soap.png";
+              var file = new File([blob], fileName, { type: blob.type || "image/png" });
+              var data = { files: [file], text: message, title: "Natural Ansh - " + current.name };
+              if (!navigator.canShare(data)) throw new Error("file share unsupported");
+              return navigator.share(data);
+            })
+            .catch(function (err) {
+              if (err && err.name === "AbortError") return;
+              var win = window.open(els.order.href, "_blank", "noopener");
+              if (!win) window.location.assign(els.order.href);
+            })
+            .then(function () { els.order.classList.remove("is-sharing"); });
+        });
       })();
     </script>
   </body>
