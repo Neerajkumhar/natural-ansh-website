@@ -228,26 +228,18 @@
       .fact p { color: var(--grey); font-size: 16px; line-height: 1.55; margin-top: 8px; }
 
       /* ---------- bulk ---------- */
-      .bulk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-      .bulk-grid > * { min-width: 0; }
-      .bulk-photo { position: relative; margin: 0; }
-      .bulk-photo img {
-        width: 100%; height: 580px; object-fit: cover;
-        border-radius: 28px; box-shadow: 0 24px 60px rgba(0, 0, 0, .14);
+      .bulk-grid { max-width: 860px; margin-inline: auto; }
+      .bulk-copy {
+        text-align: center; padding: 56px 64px;
+        background: linear-gradient(180deg, rgba(245, 245, 247, .88), rgba(245, 245, 247, .55));
+        -webkit-backdrop-filter: saturate(170%) blur(16px);
+        backdrop-filter: saturate(170%) blur(16px);
+        border: 1px solid rgba(0, 0, 0, .05); border-radius: 28px;
+        box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .95);
       }
-      .bulk-photo figcaption {
-        position: absolute; left: 20px; bottom: 20px;
-        background: rgba(255, 255, 255, .62); color: var(--ink);
-        -webkit-backdrop-filter: saturate(180%) blur(18px);
-        backdrop-filter: saturate(180%) blur(18px);
-        border: 1px solid var(--glass-border);
-        box-shadow: 0 8px 28px rgba(0, 0, 0, .14), inset 0 1px 0 rgba(255, 255, 255, .9);
-        font-size: 14px; font-weight: 600; letter-spacing: -.005em;
-        border-radius: 980px; padding: 9px 18px;
-      }
-      .bulk-copy h2 { font-size: clamp(38px, 4.4vw, 52px); }
-      .bulk-copy > p { color: var(--grey); margin-top: 18px; font-size: 19px; line-height: 1.5; letter-spacing: -.01em; }
-      .bulk-list { list-style: none; margin: 28px 0 0; padding: 0; }
+      .bulk-copy h2 { font-size: clamp(38px, 4.4vw, 52px); max-width: 15em; margin-inline: auto; }
+      .bulk-copy > p { color: var(--grey); margin: 18px auto 0; font-size: 19px; line-height: 1.5; letter-spacing: -.01em; max-width: 36em; }
+      .bulk-list { list-style: none; margin: 36px 0 0; padding: 0; text-align: left; }
       .bulk-list li { display: flex; gap: 18px; align-items: flex-start; padding-block: 20px; border-bottom: 1px solid var(--line); }
       .bulk-list li:first-child { border-top: 1px solid var(--line); }
       .bulk-list svg {
@@ -325,8 +317,6 @@
         .menu-btn { display: inline-flex; }
         .products { grid-template-columns: repeat(3, 1fr); }
         .trust .wrap { grid-template-columns: repeat(2, 1fr); }
-        .bulk-grid { grid-template-columns: 1fr; gap: 48px; }
-        .bulk-photo img { height: 460px; }
       }
       @media (max-width: 760px) {
         body {
@@ -362,7 +352,7 @@
         .mission-facts { grid-template-columns: 1fr; gap: 14px; margin-top: 40px; }
         .fact { padding: 26px 24px; }
         .fact .num { font-size: 44px; }
-        .bulk-photo img { height: 380px; border-radius: 22px; }
+        .bulk-copy { padding: 36px 24px; border-radius: 22px; }
         .bulk-copy h2 { font-size: clamp(34px, 9.5vw, 44px); }
         .bulk-copy > p { font-size: 17.5px; }
         .steps { grid-template-columns: 1fr; gap: 14px; }
@@ -716,10 +706,6 @@
       <section class="section" id="bulk">
         <div class="wrap">
           <div class="bulk-grid">
-            <figure class="bulk-photo">
-              <img src="assets/img18.webp" alt="Stacks of wrapped Natural Ansh soap bars ready for a bulk order" loading="lazy" />
-              <figcaption>Bulk batches, ready to pack</figcaption>
-            </figure>
             <div class="bulk-copy">
               <span class="kicker">03 · Bulk and White Label</span>
               <h2>Ordering for a shop, hotel or your own brand?</h2>
@@ -793,7 +779,7 @@
       <div class="wrap">
         <div class="footer-grid">
           <div class="footer-brand">
-            <img src="assets/img19.webp" alt="Natural Ansh logo" width="450" height="252" />
+            <img src="assets/img18.webp" alt="Natural Ansh logo" width="450" height="252" />
             <p>100% pure, chemical-free handmade soaps. A women empowerment project by Natural Ansh Gruh Udhyog, Jamnagar, Gujarat.</p>
           </div>
           <div>
