@@ -266,6 +266,23 @@
       }
       @keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
+      /* ---------- hero on desktop: text left, image right ---------- */
+      @media (min-width: 901px) {
+        .hero .wrap {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+          align-items: center;
+          gap: clamp(36px, 5vw, 64px);
+          text-align: left;
+          padding-block: 76px 84px;
+        }
+        .hero-copy { min-width: 0; }
+        .hero h1 { font-size: clamp(52px, 5.2vw, 72px); }
+        .hero .lede { max-width: 26em; }
+        .hero-ctas { justify-content: flex-start; }
+        .hero-visual { width: 100%; margin: 0; }
+      }
+
       /* ---------- trust strip: glass tiles on light grey ---------- */
       .trust { background: var(--bg-alt); }
       .trust .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-block: 36px; }
@@ -864,7 +881,7 @@
     <main id="top">
       <div class="hero">
         <div class="wrap">
-          <div>
+          <div class="hero-copy">
             <h1>Handmade soap. <em>100% <span class="nw">chemical-free.</span></em></h1>
             <p class="lede">Pure bars made by hand in Jamnagar, by women.</p>
             <div class="hero-ctas">
