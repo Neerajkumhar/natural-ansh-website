@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Natural Ansh - 100% pure, chemical-free handmade soaps from Jamnagar, Gujarat. A women empowerment project. Order on WhatsApp: 8347728612." />
+    <link rel="icon" href="assets/img1.webp" />
+    <title>Natural Ansh - Handmade Chemical-Free Soaps, Jamnagar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #fbf7ee;
+        --sand: #f1e7d0;
+        --sand-2: #e6d7b4;
+        --card: #fffdf8;
+        --ink: #26221d;
+        --ink-soft: #5f574c;
+        --indigo: #26306b;
+        --indigo-deep: #161d45;
+        --mustard: #d99a16;
+        --mustard-dark: #8f6208;
+        --brick: #b34a2e;
+        --brick-dark: #8f3719;
+        --line: #d9c9a6;
+        --wa: #127a43;
+        --wa-dark: #0c5f34;
+        --display: "Rozha One", Georgia, "Times New Roman", serif;
+        --sans: "Mukta", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; overflow-x: clip; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        line-height: 1.55;
+        font-size: 17.5px;
+        overflow-x: clip;
+        overflow-wrap: break-word;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.14; margin: 0; color: var(--indigo-deep); letter-spacing: .005em; }
+      p { margin: 0; }
+      .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+      section { scroll-margin-top: 110px; }
+      ::selection { background: var(--mustard); color: var(--indigo-deep); }
+      .nw { white-space: nowrap; }
+      :focus-visible { outline: 3px solid var(--brick); outline-offset: 2px; }
+
+      /* scroll reveal (added by JS only, so no-JS still shows everything) */
+      .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; transition-delay: var(--d, 0s); }
+      .js .reveal.in { opacity: 1; transform: none; }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        background: var(--brick);
+        color: #fdf3e3;
+        font-size: 14px; font-weight: 600; letter-spacing: .03em;
+      }
+      .topbar .wrap { display: flex; justify-content: space-between; gap: 16px; padding-block: 7px; flex-wrap: wrap; }
+      .topbar a { text-decoration: none; font-weight: 800; color: #fff; }
+      .topbar a:hover { text-decoration: underline; }
+
+      /* ---------- header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--paper);
+        border-bottom: 4px double var(--indigo);
+      }
+      .header-row { display: flex; align-items: center; gap: 22px; padding-block: 8px; }
+      .brand { display: flex; align-items: center; text-decoration: none; margin-right: auto; min-width: 0; }
+      .brand img { width: 124px; height: auto; }
+      nav.main { display: flex; gap: 32px; }
+      nav.main a {
+        text-decoration: none; font-weight: 700; font-size: 15px;
+        letter-spacing: .09em; text-transform: uppercase; color: var(--indigo);
+        padding-block: 10px; border-bottom: 3px solid transparent;
+      }
+      nav.main a:hover { color: var(--brick-dark); border-bottom-color: var(--mustard); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        font-family: var(--sans); font-weight: 800; font-size: 15px;
+        letter-spacing: .07em; text-transform: uppercase;
+        text-decoration: none; border-radius: 3px; border: 2px solid var(--indigo-deep);
+        padding: 13px 24px; min-height: 54px; cursor: pointer; text-align: center;
+        box-shadow: 4px 4px 0 var(--indigo-deep);
+        transition: transform .15s ease, box-shadow .15s ease, background .2s ease, color .2s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--indigo-deep); }
+      .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--indigo-deep); }
+      .btn svg { width: 20px; height: 20px; flex: none; }
+      .btn-wa { background: var(--wa); color: #fff; }
+      .btn-wa:hover, .btn-wa:active { background: var(--wa-dark); }
+      .btn-outline { background: var(--paper); color: var(--indigo-deep); }
+      .btn-outline:hover, .btn-outline:active { background: var(--indigo); color: var(--paper); }
+      .btn .lbl-short { display: none; }
+      .header-cta { padding: 10px 20px; min-height: 50px; font-size: 14px; }
+      .menu-btn {
+        display: none; background: var(--paper); border: 2px solid var(--indigo-deep); border-radius: 3px;
+        width: 50px; height: 50px; flex: none; cursor: pointer; color: var(--indigo-deep);
+        align-items: center; justify-content: center;
+        box-shadow: 3px 3px 0 var(--indigo-deep);
+      }
+      .menu-btn svg { width: 25px; height: 25px; }
+      .mobile-nav { display: none; border-top: 1px solid var(--line); padding: 4px 0 12px; }
+      .mobile-nav.open { display: block; }
+      .mobile-nav a {
+        display: flex; align-items: center; min-height: 52px; padding: 12px 4px; text-decoration: none;
+        font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        color: var(--indigo-deep); font-size: 15.5px;
+        border-bottom: 1px dashed var(--line);
+      }
+      .mobile-nav a:last-child { border-bottom: none; }
+
+      /* ---------- hero ---------- */
+      .hero { background: var(--sand); border-bottom: 2px solid var(--indigo-deep); }
+      .hero .wrap {
+        display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px;
+        align-items: center; padding-block: 68px 80px;
+      }
+      .hero .wrap > * { min-width: 0; }
+      .kicker {
+        display: flex; align-items: center; gap: 11px;
+        font-size: 13px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase;
+        color: var(--brick-dark); margin-bottom: 20px;
+      }
+      .kicker::before { content: ""; width: 11px; height: 11px; background: var(--brick); flex: none; }
+      .hero h1 { font-size: clamp(46px, 5.8vw, 72px); }
+      .hero h1 em { font-style: normal; color: var(--brick); }
+      .hero .lede { font-size: 19px; color: var(--ink-soft); max-width: 34em; margin-top: 22px; }
+      .hero .lede strong { color: var(--indigo-deep); }
+      .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+      .hero-note {
+        display: flex; align-items: flex-start; gap: 12px;
+        margin-top: 34px; font-size: 16px; color: var(--ink-soft); max-width: 32em;
+        background: var(--paper); border: 1.5px dashed var(--brick);
+        border-radius: 3px; padding: 15px 18px;
+      }
+      .hero-note svg { width: 22px; height: 22px; flex: none; margin-top: 2px; color: var(--brick); }
+      .hero-note strong { color: var(--indigo-deep); }
+      .hero-photo { position: relative; justify-self: center; width: min(460px, 100%); margin: 0; }
+      .hero-photo .frame { border: 2px solid var(--ink); background: var(--ink); box-shadow: 16px 16px 0 var(--mustard); }
+      .hero-photo .frame img { width: 100%; height: 520px; object-fit: cover; }
+      .hero-stamp {
+        position: absolute; top: 26px; left: -14px; z-index: 2;
+        background: var(--brick); color: #fdf3e3;
+        outline: 1.5px dashed rgba(253, 243, 227, .75); outline-offset: -6px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; line-height: 1.15; padding: 13px 20px;
+        transform: rotate(-4deg);
+      }
+      .hero-stamp .b1 { font-family: var(--display); font-size: 26px; }
+      .hero-stamp .b2 { font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+      .hero-photo figcaption { margin-top: 26px; font-size: 15px; color: var(--ink-soft); }
+      .hero-photo figcaption strong { font-family: var(--display); font-size: 19px; color: var(--indigo-deep); margin-right: 7px; }
+
+      /* ---------- trust strip ---------- */
+      .trust { background: var(--mustard); color: var(--indigo-deep); border-bottom: 2px solid var(--indigo-deep); }
+      .trust .wrap { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 24px; }
+      .trust .item { display: flex; align-items: center; gap: 13px; padding-inline: 24px; border-left: 1.5px dashed rgba(22, 29, 69, .45); min-width: 0; }
+      .trust .item:first-child { border-left: none; padding-left: 0; }
+      .trust svg { width: 27px; height: 27px; flex: none; color: var(--brick-dark); }
+      .trust .t1 { font-family: var(--display); font-size: 19px; line-height: 1.2; }
+      .trust .t2 { font-size: 13.5px; font-weight: 600; color: #4d3d10; line-height: 1.4; margin-top: 2px; }
+
+      /* ---------- sections common ---------- */
+      .section { padding-block: 84px; }
+      .section-head { max-width: 680px; margin-bottom: 40px; }
+      .section-head .kicker { margin-bottom: 14px; }
+      .section-head h2 { font-size: clamp(36px, 4.4vw, 52px); }
+      .section-head p { color: var(--ink-soft); margin-top: 15px; font-size: 17.5px; }
+
+      /* ---------- products ---------- */
+      .filters { display: flex; flex-wrap: wrap; gap: 6px 30px; margin-bottom: 34px; border-bottom: 2px solid var(--line); }
+      .filter-btn {
+        font-family: var(--sans); font-size: 15px; font-weight: 800; cursor: pointer;
+        letter-spacing: .07em; text-transform: uppercase;
+        padding: 12px 2px; min-height: 50px;
+        background: none; color: var(--ink-soft); border: none;
+        border-bottom: 4px solid transparent; margin-bottom: -2px;
+        transition: color .2s ease, border-color .2s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .filter-btn span { color: var(--mustard-dark); margin-left: 3px; }
+      .filter-btn:hover, .filter-btn:active { color: var(--brick-dark); }
+      .filter-btn.active { color: var(--indigo-deep); border-bottom-color: var(--brick); }
+      .filter-btn.active span { color: var(--brick); }
+      .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+      .product {
+        background: var(--card); border: 2px solid var(--ink); border-radius: 4px;
+        overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+        box-shadow: 6px 6px 0 var(--sand-2);
+        transition: transform .15s ease, box-shadow .15s ease;
+      }
+      .product:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--mustard); }
+      .product .photo { position: relative; background: var(--sand); border-bottom: 2px solid var(--ink); }
+      .product .photo img {
+        width: 100%; aspect-ratio: 4 / 3.05; object-fit: contain; padding: 6px;
+        filter: drop-shadow(0 9px 12px rgba(38, 34, 29, .22));
+      }
+      .product .tag {
+        position: absolute; top: 12px; left: 0; z-index: 2;
+        background: var(--indigo); color: var(--paper);
+        font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+        padding: 5px 11px 5px 13px;
+      }
+      .product .tag-best { background: var(--brick); color: #fdf3e3; }
+      .product .body { padding: 19px 19px 21px; display: flex; flex-direction: column; flex: 1; }
+      .product h3 { font-size: 24px; }
+      .product .benefit { color: var(--ink-soft); font-size: 15.5px; margin-top: 7px; flex: 1; }
+      .product .btn { margin-top: 17px; width: 100%; padding: 11px 10px; font-size: 13.5px; min-height: 50px; box-shadow: 3px 3px 0 var(--indigo-deep); }
+      .product .btn:active { box-shadow: 1px 1px 0 var(--indigo-deep); }
+      .products-note { margin-top: 32px; color: var(--ink-soft); font-size: 16px; }
+      .products-note a { color: var(--brick-dark); font-weight: 800; }
+      .product[hidden] { display: none; }
+      .product.pop { animation: cardPop .45s ease both; animation-delay: var(--d, 0s); }
+      @keyframes cardPop { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+      /* ---------- mission ---------- */
+      .mission { background: var(--indigo); color: var(--paper); border-block: 2px solid var(--indigo-deep); }
+      .mission .wrap { padding-block: 88px; }
+      .mission .kicker { color: var(--mustard); }
+      .mission .kicker::before { background: var(--mustard); }
+      .mission h2 { color: var(--paper); font-size: clamp(40px, 5.2vw, 62px); max-width: 14em; }
+      .mission h2 em { font-style: normal; color: var(--mustard); }
+      .mission .lede { color: #d5d8ec; font-size: 19px; max-width: 38em; margin-top: 22px; }
+      .mission-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; border-top: 1.5px dashed rgba(217, 154, 22, .65); }
+      .fact { padding: 30px 34px 4px 0; min-width: 0; }
+      .fact + .fact { border-left: 1.5px dashed rgba(251, 247, 238, .3); padding-left: 34px; }
+      .fact .num { font-family: var(--display); font-size: 54px; color: var(--mustard); line-height: 1.05; }
+      .fact .num span { font-size: 32px; color: var(--paper); }
+      .fact h3 { color: var(--paper); font-size: 23px; margin-top: 12px; }
+      .fact p { color: #c3c8e4; font-size: 16px; margin-top: 7px; }
+
+      /* ---------- bulk ---------- */
+      .bulk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 68px; align-items: center; }
+      .bulk-grid > * { min-width: 0; }
+      .bulk-photo { position: relative; margin: 0; }
+      .bulk-photo img {
+        width: 100%; height: 580px; object-fit: cover;
+        border: 2px solid var(--ink); box-shadow: -16px 16px 0 var(--brick);
+      }
+      .bulk-photo figcaption {
+        position: absolute; left: 20px; bottom: 20px;
+        background: var(--mustard); color: var(--indigo-deep);
+        font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+        padding: 8px 14px;
+      }
+      .bulk-copy h2 { font-size: clamp(36px, 4.4vw, 52px); }
+      .bulk-copy > p { color: var(--ink-soft); margin-top: 15px; font-size: 17.5px; }
+      .bulk-list { list-style: none; margin: 30px 0 0; padding: 0; counter-reset: bulk; }
+      .bulk-list li { display: flex; gap: 18px; padding-block: 18px; border-bottom: 1.5px dashed var(--line); }
+      .bulk-list li:first-child { border-top: 1.5px dashed var(--line); }
+      .bulk-list svg { width: 25px; height: 25px; flex: none; color: var(--brick); margin-top: 4px; }
+      .bulk-list h3 { font-size: 23px; }
+      .bulk-list p { color: var(--ink-soft); font-size: 16px; margin-top: 3px; }
+      .bulk-copy .btn { margin-top: 32px; }
+
+      /* ---------- how to order ---------- */
+      .order { background: var(--sand); border-top: 2px solid var(--indigo-deep); }
+      .order .section-head { margin-inline: auto; text-align: center; }
+      .order .section-head .kicker { justify-content: center; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 980px; margin-inline: auto; }
+      .step {
+        text-align: left; padding: 28px 26px 30px; background: var(--paper);
+        border: 2px solid var(--indigo-deep); border-radius: 4px; min-width: 0;
+        box-shadow: 6px 6px 0 var(--sand-2);
+      }
+      .step .n {
+        font-family: var(--display); font-size: 52px; line-height: 1; color: var(--brick);
+      }
+      .step h3 { font-size: 24px; margin-top: 14px; }
+      .step p { color: var(--ink-soft); font-size: 16px; margin-top: 7px; }
+      .order-cta { text-align: center; margin-top: 48px; }
+      .order-cta .phone-line { margin-top: 17px; color: var(--ink-soft); font-size: 16px; }
+      .order-cta .phone-line a { font-weight: 800; color: var(--brick-dark); text-decoration: none; overflow-wrap: anywhere; }
+      .order-cta .phone-line a:hover { text-decoration: underline; }
+
+      /* ---------- footer ---------- */
+      footer { background: var(--indigo-deep); color: #c3c8e4; }
+      footer .wrap { padding-block: 64px 34px; }
+      .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 50px; }
+      .footer-grid > * { min-width: 0; }
+      .footer-brand img { width: 190px; height: auto; }
+      .footer-brand p { margin-top: 20px; font-size: 16px; max-width: 26em; }
+      footer h3 {
+        color: var(--mustard); font-family: var(--sans); font-weight: 800;
+        font-size: 14px; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 16px;
+      }
+      .footer-links { list-style: none; margin: 0; padding: 0; }
+      .footer-links a { display: inline-flex; align-items: center; min-height: 42px; padding-block: 6px; text-decoration: none; font-size: 16.5px; font-weight: 600; }
+      .footer-links a:hover { color: #fff; text-decoration: underline; }
+      .footer-contact p { font-size: 16.5px; margin-bottom: 10px; }
+      .footer-contact a { color: #fff; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+      .footer-contact a:hover { text-decoration: underline; }
+      .footer-bottom {
+        border-top: 1.5px dashed rgba(251, 247, 238, .3);
+        margin-top: 48px; padding-top: 20px;
+        display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+        font-size: 14.5px; color: #9aa1c9;
+      }
+
+      /* ---------- floating WhatsApp ---------- */
+      .wa-float {
+        position: fixed; right: 18px; z-index: 60;
+        bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width: 62px; height: 62px; border-radius: 50%;
+        background: var(--wa); color: #fff; border: 2px solid var(--indigo-deep);
+        display: flex; align-items: center; justify-content: center; gap: 9px;
+        text-decoration: none; font-weight: 800; font-size: 15px;
+        letter-spacing: .06em; text-transform: uppercase;
+        box-shadow: 4px 4px 0 var(--indigo-deep);
+        transition: transform .35s ease, background .2s ease;
+      }
+      .wa-float.wa-hidden { transform: translateY(calc(100% + 44px)); pointer-events: none; }
+      .wa-float:hover, .wa-float:active { background: var(--wa-dark); }
+      .wa-float svg { width: 29px; height: 29px; flex: none; }
+      .wa-float .wa-label { display: none; white-space: nowrap; }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 1020px) {
+        nav.main { display: none; }
+        .menu-btn { display: inline-flex; }
+        .products { grid-template-columns: repeat(3, 1fr); }
+        .trust .wrap { grid-template-columns: repeat(2, 1fr); gap: 20px 0; }
+        .trust .item:nth-child(3) { border-left: none; padding-left: 0; }
+        .bulk-grid { grid-template-columns: 1fr; gap: 48px; }
+        .bulk-photo img { height: 460px; }
+      }
+      @media (max-width: 760px) {
+        body {
+          font-size: 16.5px;
+          padding-bottom: calc(92px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        .wrap { width: calc(100% - 32px); }
+        section { scroll-margin-top: 92px; }
+        .topbar { font-size: 13px; }
+        .topbar .wrap { justify-content: center; text-align: center; padding-block: 7px; }
+        .topbar .tb-right { display: none; }
+        .header-row { gap: 12px; padding-block: 7px; }
+        .brand img { width: 104px; }
+        .header-cta { display: none; }
+        .hero .wrap { grid-template-columns: 1fr; gap: 44px; padding-block: 42px 58px; }
+        .hero h1 { font-size: clamp(42px, 11.5vw, 54px); }
+        .hero .lede { font-size: 17.5px; margin-top: 18px; }
+        .hero-ctas { margin-top: 26px; }
+        .hero-ctas .btn { flex: 1 1 100%; min-height: 58px; font-size: 15.5px; }
+        .hero-note { margin-top: 24px; }
+        .hero-photo { width: calc(100% - 16px); justify-self: start; }
+        .hero-photo .frame { box-shadow: 12px 12px 0 var(--mustard); }
+        .hero-photo .frame img { height: 400px; }
+        .hero-stamp { top: 20px; left: -8px; padding: 11px 16px; }
+        .hero-stamp .b1 { font-size: 22px; }
+        .section { padding-block: 58px; }
+        .section-head { margin-bottom: 30px; }
+        .section-head h2 { font-size: clamp(33px, 9.5vw, 42px); }
+        .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin-bottom: 26px; }
+        .filter-btn { padding: 12px 0; font-size: 13.5px; text-align: left; }
+        .products { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .product { box-shadow: 4px 4px 0 var(--sand-2); }
+        .mission .wrap { padding-block: 62px; }
+        .mission h2 { font-size: clamp(37px, 10.5vw, 48px); }
+        .mission-facts { grid-template-columns: 1fr; margin-top: 42px; }
+        .fact { padding: 24px 0 4px; }
+        .fact + .fact { border-left: none; padding-left: 0; border-top: 1.5px dashed rgba(251, 247, 238, .25); }
+        .fact .num { font-size: 46px; }
+        .bulk-photo { width: calc(100% - 16px); justify-self: end; }
+        .bulk-photo img { height: 380px; box-shadow: -12px 12px 0 var(--brick); }
+        .steps { grid-template-columns: 1fr; gap: 16px; }
+        .step { padding: 24px 22px 26px; }
+        .footer-grid { grid-template-columns: 1fr; gap: 38px; }
+        .bulk-copy .btn, .order-cta .btn { width: 100%; min-height: 58px; }
+        .wa-float {
+          left: 14px; right: 14px; width: auto; height: 58px; border-radius: 4px;
+          bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        .wa-float .wa-label { display: inline; }
+      }
+      @media (max-width: 480px) {
+        .product .body { padding: 14px 13px 15px; }
+        .product h3 { font-size: 20px; line-height: 1.18; }
+        .product .benefit { font-size: 14px; line-height: 1.5; }
+        .product .btn { font-size: 12.5px; padding: 11px 6px; gap: 6px; min-height: 50px; margin-top: 14px; }
+        .product .btn svg { width: 17px; height: 17px; }
+        .product .btn .lbl-full { display: none; }
+        .product .btn .lbl-short { display: inline; }
+        .product .tag { font-size: 9.5px; padding: 4px 8px 4px 10px; top: 9px; }
+        .trust .wrap { padding-block: 20px; gap: 16px 0; }
+        .trust .item { padding-inline: 12px; gap: 9px; align-items: flex-start; }
+        .trust svg { width: 22px; height: 22px; margin-top: 2px; }
+        .trust .t1 { font-size: 16.5px; }
+        .trust .t2 { font-size: 12.5px; }
+        .hero-photo .frame img { height: 360px; }
+      }
+      @media (max-width: 360px) {
+        .brand img { width: 94px; }
+        .menu-btn { width: 47px; height: 47px; }
+        .product h3 { font-size: 18.5px; }
+        .filter-btn { font-size: 12.5px; letter-spacing: .04em; }
+        .hero-photo .frame img { height: 330px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        .js .reveal { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-wa" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.17c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/>
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 19C5 10 10 4.5 20 4c.5 10-5 15-13 15M5 19c2.5-5.5 6-9.5 11-12M5 19c-.6 1-1.2 1.6-2 2"/>
+      </symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V6a1.5 1.5 0 0 1 3 0v4.5V4.8a1.5 1.5 0 0 1 3 0V10V5.4a1.5 1.5 0 0 1 3 0V11v-3.6a1.5 1.5 0 0 1 3 0V14c0 4.4-3.1 7.5-7.6 7.5-3.3 0-5.4-1.4-7.3-4.4L3 13.4c-.6-1-.4-2 .4-2.5.7-.4 1.6-.1 2.2.7L7 13.5"/>
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 20.5S3.5 15.4 3.5 9.6C3.5 6.6 5.8 4.5 8.4 4.5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.6 0 4.9 2.1 4.9 5.1 0 5.8-8.5 10.9-8.5 10.9z"/>
+      </symbol>
+      <symbol id="i-box" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9zM3.5 7.5 12 12l8.5-4.5M12 12v9"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m8.2 12.4 2.6 2.6 5-5.4"/>
+      </symbol>
+    </svg>
+
+    <div class="topbar">
+      <div class="wrap">
+        <span>Handmade in Jamnagar, Gujarat - bulk orders accepted</span>
+        <span class="tb-right">Order on WhatsApp: <a href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20your%20handmade%20soaps." target="_blank" rel="noopener">83477 28612</a></span>
+      </div>
+    </div>
+
+    <header>
+      <div class="wrap">
+        <div class="header-row">
+          <a class="brand" href="#top" aria-label="Natural Ansh - home">
+            <img src="assets/img2.webp" alt="Natural Ansh logo" width="450" height="252" />
+          </a>
+          <nav class="main" aria-label="Main">
+            <a href="#products">Products</a>
+            <a href="#mission">Our Mission</a>
+            <a href="#bulk">Bulk Orders</a>
+          </nav>
+          <a class="btn btn-wa header-cta" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20your%20handmade%20soaps." target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg> Order on WhatsApp
+          </a>
+          <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+        <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+          <a href="#products">Products</a>
+          <a href="#mission">Our Mission</a>
+          <a href="#bulk">Bulk Orders</a>
+          <a href="#how-to-order">How to Order</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="hero">
+        <div class="wrap">
+          <div>
+            <span class="kicker">Natural Ansh, Jamnagar</span>
+            <h1>Handmade soap, <em>100% <span class="nw">chemical-free.</span></em></h1>
+            <p class="lede">
+              Pure, handmade soaps from <strong>Natural Ansh Gruh Udhyog</strong> in Jamnagar, Gujarat.
+              Every bar is made by hand by women, as part of a women empowerment project that is
+              <strong>making a social change</strong> - one bar at a time.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20your%20handmade%20soaps." target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-wa"/></svg> Shop on WhatsApp
+              </a>
+              <a class="btn btn-outline" href="#products">See all products</a>
+            </div>
+            <p class="hero-note">
+              <svg aria-hidden="true"><use href="#i-heart"/></svg>
+              <span><strong>5% of our total profit goes to social work.</strong> When you buy a bar, you support the women who made it.</span>
+            </p>
+          </div>
+          <figure class="hero-photo">
+            <div class="frame">
+              <img src="assets/img3.webp" alt="Freshly made Natural Ansh herbal soap bars, stacked in rows" width="640" height="615" />
+            </div>
+            <span class="hero-stamp" aria-hidden="true"><span class="b1">100%</span><span class="b2">Chemical Free</span></span>
+            <figcaption><strong>Fresh batches.</strong>Poured, set and packed by hand in Jamnagar.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="trust">
+        <div class="wrap">
+          <div class="item">
+            <svg aria-hidden="true"><use href="#i-leaf"/></svg>
+            <div><div class="t1">100% Chemical-Free</div><div class="t2">Pure, handmade soaps</div></div>
+          </div>
+          <div class="item">
+            <svg aria-hidden="true"><use href="#i-hand"/></svg>
+            <div><div class="t1">Handmade in Jamnagar</div><div class="t2">Made in Gujarat, India</div></div>
+          </div>
+          <div class="item">
+            <svg aria-hidden="true"><use href="#i-heart"/></svg>
+            <div><div class="t1">Women Empowerment</div><div class="t2">A social change project</div></div>
+          </div>
+          <div class="item">
+            <svg aria-hidden="true"><use href="#i-box"/></svg>
+            <div><div class="t1">Bulk Orders Accepted</div><div class="t2">Retail, bulk and white label</div></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" id="products">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">01 · Our Products</span>
+            <h2>Every bar we make, in one place</h2>
+            <p>All 14 products from our Jamnagar workshop, starting with the four best sellers our customers ask for first. Tap any product to order it directly on WhatsApp - we will confirm the price and delivery with you on chat.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter products">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All products <span>14</span></button>
+            <button type="button" class="filter-btn" data-filter="best" aria-pressed="false">Best sellers <span>4</span></button>
+            <button type="button" class="filter-btn" data-filter="soap" aria-pressed="false">Handmade soaps <span>12</span></button>
+            <button type="button" class="filter-btn" data-filter="other" aria-pressed="false">Hair care &amp; hotel <span>2</span></button>
+          </div>
+          <div class="products" id="productGrid">
+            <article class="product" data-cat="best soap">
+              <div class="photo">
+                <img src="assets/img4.webp" alt="Green neem handmade soap bars with fresh neem leaves" loading="lazy" />
+                <span class="tag tag-best">Best Seller</span>
+              </div>
+              <div class="body">
+                <h3>Neem Soap</h3>
+                <p class="benefit">A fresh green bar made with neem leaves, for everyday cleansing.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Neem%20Soap." target="_blank" rel="noopener" aria-label="Order Neem Soap on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="product" data-cat="best soap">
+              <div class="photo">
+                <img src="assets/img5.webp" alt="Golden D Tan handmade soap bars with turmeric root and powder" loading="lazy" />
+                <span class="tag tag-best">Best Seller</span>
+              </div>
+              <div class="body">
+                <h3>D Tan Soap</h3>
+                <p class="benefit">Our warm golden bar for skin that spends a lot of time in the sun.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20D%20Tan%20Soap." target="_blank" rel="noopener" aria-label="Order D Tan Soap on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="product" data-cat="best soap">
+              <div class="photo">
+                <img src="assets/img6.webp" alt="Pink rose handmade soap bars with a rose and rose petals" loading="lazy" />
+                <span class="tag tag-best">Best Seller</span>
+              </div>
+              <div class="body">
+                <h3>Rose Soap</h3>
+                <p class="benefit">A soft pink bar with the gentle scent of roses.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Rose%20Soap." target="_blank" rel="noopener" aria-label="Order Rose Soap on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="product" data-cat="best soap">
+              <div class="photo">
+                <img src="assets/img7.webp" alt="Black charcoal handmade soap bars with charcoal pieces" loading="lazy" />
+                <span class="tag tag-best">Best Seller</span>
+              </div>
+              <div class="body">
+                <h3>Charcoal Soap</h3>
+                <p class="benefit">A deep black bar for a clean, fresh-feeling wash.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Charcoal%20Soap." target="_blank" rel="noopener" aria-label="Order Charcoal Soap on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="product" data-cat="soap">
+              <div class="photo">
+                <img src="assets/img8.webp" alt="Golden haldi tulsi handmade soap bars with tulsi leaves and turmeric root" loading="lazy" />
+                <span class="tag">Haldi + Tulsi</span>
+              </div>
+              <div class="body">
+                <h3>Haldi Tulsi Soap</h3>
+                <p class="benefit">A golden bar made with haldi and fresh tulsi leaves.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Haldi%20Tulsi%20Soap." target="_blank" rel="noopener" aria-label="Order Haldi Tulsi Soap on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="product" data-cat="soap">
+              <div class="photo">
+                <img src="assets/img9.webp" alt="Mustard haldi besan handmade soap bars with besan flour and chickpeas" loading="lazy" />
+                <span class="tag">Haldi + Besan</span>
+              </div>
+              <div class="body">
+                <h3>Haldi Besan Soap</h3>
+                <p class="benefit">A traditional ubtan-inspired bar with haldi and besan.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Haldi%20Besan%20Soap." target="_blank" rel="noopener" aria-label="Order Haldi Besan Soap on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="product" data-cat="soap">
+              <div class="photo">
+                <img src="assets/img10.webp" alt="Deep pink beetroot handmade soap bars with sliced beetroot" loading="lazy" />
+                <span class="tag">Beetroot</span>
+              </div>
+              <div class="body">
+                <h3>Beet Soap</h3>
+                <p class="benefit">A deep pink bar made with beetroot.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Beet%20Soap." target="_blank" rel="noopener" aria-label="Order Beet Soap on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="product" data-cat="soap">
+              <div class="photo">
+                <img src="assets/img11.webp" alt="Creamy rice potato handmade soap bars with rice grains and potato" loading="lazy" />
+                <span class="tag">Rice + Potato</span>
+              </div>
+              <div class="body">
+                <h3>Rice Potato Soap</h3>
+                <p class="benefit">A creamy, gentle bar made with rice and potato.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Rice%20Potato%20Soap." target="_blank" rel="noopener" aria-label="Order Rice Potato Soap on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="product" data-cat="soap">
+              <div class="photo">
+                <img src="assets/img12.webp" alt="Beige chandan sandalwood handmade soap bars with sandalwood pieces" loading="lazy" />
+                <span class="tag">Sandalwood</span>
+              </div>
+              <div class="body">
+                <h3>Chandan Soap</h3>
+                <p class="benefit">A warm beige bar with the woody scent of chandan.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Chandan%20Soap." target="_blank" rel="noopener" aria-label="Order Chandan Soap on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="product" data-cat="soap">
+              <div class="photo">
+                <img src="assets/img13.webp" alt="Green moringa handmade soap bars with moringa leaves and powder" loading="lazy" />
+                <span class="tag">Moringa</span>
+              </div>
+              <div class="body">
+                <h3>Moringa Soap</h3>
+                <p class="benefit">A fresh green bar made with moringa leaves.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Moringa%20Soap." target="_blank" rel="noopener" aria-label="Order Moringa Soap on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="product" data-cat="soap">
+              <div class="photo">
+                <img src="assets/img14.webp" alt="Orange kesuda handmade soap bars with kesuda flowers" loading="lazy" />
+                <span class="tag">Kesuda Flowers</span>
+              </div>
+              <div class="body">
+                <h3>Kesuda Soap</h3>
+                <p class="benefit">A bright orange bar made with kesuda flowers.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Kesuda%20Soap." target="_blank" rel="noopener" aria-label="Order Kesuda Soap on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="product" data-cat="soap">
+              <div class="photo">
+                <img src="assets/img15.webp" alt="Pale multani mitti handmade soap bars with clay chunks" loading="lazy" />
+                <span class="tag">Fuller's Earth</span>
+              </div>
+              <div class="body">
+                <h3>Multani Mitti Soap</h3>
+                <p class="benefit">A pale clay bar made with multani mitti.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Multani%20Mitti%20Soap." target="_blank" rel="noopener" aria-label="Order Multani Mitti Soap on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="product" data-cat="other">
+              <div class="photo">
+                <img src="assets/img16.webp" alt="Mini handmade hotel soap bars in natural colours with dried petals" loading="lazy" />
+                <span class="tag">For Hotels</span>
+              </div>
+              <div class="body">
+                <h3>Hotel Soaps</h3>
+                <p class="benefit">Small handmade bars for hotels, guest houses and gifting.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%20Hotel%20Soaps." target="_blank" rel="noopener" aria-label="Order Hotel Soaps on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="product" data-cat="other">
+              <div class="photo">
+                <img src="assets/img17.webp" alt="Herbal hair oil bottle with amla, curry leaves and hibiscus flower" loading="lazy" />
+                <span class="tag">Hair Care</span>
+              </div>
+              <div class="body">
+                <h3>40+ Jadibuti Herbal Hair Oil &amp; Shampoo</h3>
+                <p class="benefit">Our herbal hair oil and shampoo, made with 40+ jadibuti.</p>
+                <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20the%2040%2B%20Jadibuti%20Herbal%20Hair%20Oil%20and%20Shampoo." target="_blank" rel="noopener" aria-label="Order 40+ Jadibuti Herbal Hair Oil and Shampoo on WhatsApp">
+                  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-full">Order on WhatsApp</span><span class="lbl-short">Order Now</span>
+                </a>
+              </div>
+            </article>
+          </div>
+          <p class="products-note">Not sure which bar suits you? Message us on <a href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20please%20help%20me%20choose%20a%20soap." target="_blank" rel="noopener">WhatsApp</a> and we will help you choose. Bulk and white label orders are welcome too.</p>
+        </div>
+      </section>
+
+      <section class="mission" id="mission">
+        <div class="wrap">
+          <span class="kicker">02 · Our Mission</span>
+          <h2>Making a <em>social change,</em> by hand.</h2>
+          <p class="lede">
+            Natural Ansh is a women empowerment project. Our soaps are handmade by women in Jamnagar,
+            under Natural Ansh Gruh Udhyog - honest work, chemical-free products, and income that stays
+            with the makers.
+          </p>
+          <div class="mission-facts">
+            <div class="fact">
+              <div class="num">5<span>%</span></div>
+              <h3>Of profit to social work</h3>
+              <p>Five percent of our total profit goes to social work. It is printed on our own packaging, and we stand by it.</p>
+            </div>
+            <div class="fact">
+              <div class="num">100<span>%</span></div>
+              <h3>Pure and chemical-free</h3>
+              <p>Every bar is 100% pure and chemical-free, made in small batches by hand.</p>
+            </div>
+            <div class="fact">
+              <div class="num">By hand</div>
+              <h3>Made by women</h3>
+              <p>From pouring the moulds to packing each bar, the work is done by the women of our project in Jamnagar.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="bulk">
+        <div class="wrap">
+          <div class="bulk-grid">
+            <figure class="bulk-photo">
+              <img src="assets/img18.webp" alt="Stacks of wrapped Natural Ansh soap bars ready for a bulk order" loading="lazy" />
+              <figcaption>Bulk batches, ready to pack</figcaption>
+            </figure>
+            <div class="bulk-copy">
+              <span class="kicker">03 · Bulk and White Label</span>
+              <h2>Ordering for a shop, hotel or your own brand?</h2>
+              <p>We accept bulk orders and white label work from our Jamnagar workshop. Tell us what you need on WhatsApp and we will work out the details with you.</p>
+              <ul class="bulk-list">
+                <li>
+                  <svg aria-hidden="true"><use href="#i-box"/></svg>
+                  <div>
+                    <h3>Bulk orders</h3>
+                    <p>Handmade bars in quantity, for shops, resellers and gifting.</p>
+                  </div>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#i-leaf"/></svg>
+                  <div>
+                    <h3>White label work</h3>
+                    <p>Our handmade soaps, made for your brand. Ask us how it works.</p>
+                  </div>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#i-check"/></svg>
+                  <div>
+                    <h3>Hotel soaps</h3>
+                    <p>Small handmade bars for hotels and guest houses.</p>
+                  </div>
+                </li>
+              </ul>
+              <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20ask%20about%20bulk%20/%20white%20label%20orders." target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-wa"/></svg> Ask about bulk orders
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section order" id="how-to-order">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">04 · How to Order</span>
+            <h2>Ordering takes one message</h2>
+            <p>No account, no checkout forms. We take every order personally on WhatsApp.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="n">1</div>
+              <h3>Choose your soap</h3>
+              <p>Pick from the full product list above.</p>
+            </div>
+            <div class="step">
+              <div class="n">2</div>
+              <h3>Message us on WhatsApp</h3>
+              <p>Tap any order button, or write to us at 83477 28612.</p>
+            </div>
+            <div class="step">
+              <div class="n">3</div>
+              <h3>We confirm your order</h3>
+              <p>We confirm the price, quantity and delivery with you on chat.</p>
+            </div>
+          </div>
+          <div class="order-cta">
+            <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20your%20handmade%20soaps." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-wa"/></svg> Start your order on WhatsApp
+            </a>
+            <p class="phone-line">Prefer email? Write to <a href="mailto:anshnatural6@gmail.com">anshnatural6@gmail.com</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="assets/img19.webp" alt="Natural Ansh logo" width="450" height="252" />
+            <p>100% pure, chemical-free handmade soaps. A women empowerment project by Natural Ansh Gruh Udhyog, Jamnagar, Gujarat.</p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <ul class="footer-links">
+              <li><a href="#products">All Products</a></li>
+              <li><a href="#mission">Our Mission</a></li>
+              <li><a href="#bulk">Bulk and White Label</a></li>
+              <li><a href="#how-to-order">How to Order</a></li>
+            </ul>
+          </div>
+          <div class="footer-contact">
+            <h3>Contact</h3>
+            <p>WhatsApp: <a href="https://wa.me/918347728612" target="_blank" rel="noopener">+91 83477 28612</a></p>
+            <p>Email: <a href="mailto:anshnatural6@gmail.com">anshnatural6@gmail.com</a></p>
+            <p>Instagram: <a href="https://www.instagram.com/naturalansh6" target="_blank" rel="noopener">@naturalansh6</a></p>
+            <p>Jamnagar, Gujarat, India</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Natural Ansh Gruh Udhyog, Jamnagar</span>
+          <span>Making a social change - 5% of profit goes to social work</span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20your%20handmade%20soaps." target="_blank" rel="noopener" aria-label="Order on WhatsApp">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="wa-label">Order on WhatsApp</span>
+    </a>
+
+    <script>
+      (function () {
+        var btn = document.getElementById("menuBtn");
+        var nav = document.getElementById("mobileNav");
+        if (!btn || !nav) return;
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) {
+            nav.classList.remove("open");
+            btn.setAttribute("aria-expanded", "false");
+            btn.setAttribute("aria-label", "Open menu");
+          }
+        });
+      })();
+      (function () {
+        var btns = document.querySelectorAll(".filter-btn");
+        var cards = document.querySelectorAll("#productGrid .product");
+        btns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            btns.forEach(function (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+            btn.classList.add("active");
+            btn.setAttribute("aria-pressed", "true");
+            var f = btn.getAttribute("data-filter");
+            var shown = 0;
+            cards.forEach(function (card) {
+              var show = f === "all" || card.getAttribute("data-cat").split(" ").indexOf(f) !== -1;
+              card.hidden = !show;
+              card.classList.remove("pop");
+              if (show) {
+                card.style.setProperty("--d", Math.min(shown, 8) * 0.04 + "s");
+                void card.offsetWidth;
+                card.classList.add("pop");
+                shown++;
+              }
+            });
+          });
+        });
+      })();
+      (function () {
+        /* Sticky order bar appears only after scrolling past the hero,
+           so it never covers the first screen's content. */
+        var bar = document.querySelector(".wa-float");
+        if (!bar) return;
+        function sync() {
+          bar.classList.toggle("wa-hidden", window.scrollY < 420);
+        }
+        sync();
+        window.addEventListener("scroll", sync, { passive: true });
+      })();
+      (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.documentElement.classList.add("js");
+        var els = document.querySelectorAll(
+          ".hero .kicker, .hero h1, .hero .lede, .hero-note, .trust .item, " +
+          ".section-head, .products-note, .mission .kicker, .mission h2, .mission .lede, .fact, .step"
+        );
+        if (reduced || !("IntersectionObserver" in window)) {
+          els.forEach(function (el) { el.classList.add("reveal", "in"); });
+          return;
+        }
+        els.forEach(function (el, i) {
+          el.classList.add("reveal");
+          el.style.setProperty("--d", (i % 4) * 0.06 + "s");
+        });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  </body>
+</html>
