@@ -215,17 +215,6 @@
         width: 100%; aspect-ratio: 4 / 3.05; object-fit: contain; padding: 10px;
         filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .16));
       }
-      .product .tag {
-        position: absolute; top: 14px; left: 14px; z-index: 2;
-        background: rgba(255, 255, 255, .66); color: var(--ink);
-        -webkit-backdrop-filter: saturate(180%) blur(14px);
-        backdrop-filter: saturate(180%) blur(14px);
-        border: 1px solid var(--glass-border);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
-        font-size: 12px; font-weight: 600; letter-spacing: -.005em;
-        border-radius: 980px; padding: 5px 12px;
-      }
-      .product .tag-best { background: rgba(233, 244, 236, .82); color: var(--green-dark); }
       .product .body { padding: 6px 22px 24px; display: flex; flex-direction: column; flex: 1; }
       .product h3 { font-size: 21px; font-weight: 600; line-height: 1.22; }
       .product .benefit { color: var(--grey); font-size: 15px; line-height: 1.5; margin-top: 7px; flex: 1; }
@@ -415,7 +404,6 @@
         .product .btn svg { width: 17px; height: 17px; }
         .product .btn .lbl-full { display: none; }
         .product .btn .lbl-short { display: inline; }
-        .product .tag { font-size: 11px; padding: 4px 10px; top: 10px; left: 10px; }
         .trust .item { gap: 10px; padding: 16px; }
         .trust svg { width: 22px; height: 22px; }
         .trust .t1 { font-size: 15.5px; }
@@ -562,7 +550,6 @@
             <article class="product" data-cat="best soap">
               <div class="photo">
                 <img src="assets/img4.webp" alt="Green neem handmade soap bars with fresh neem leaves" loading="lazy" />
-                <span class="tag tag-best">Best Seller</span>
               </div>
               <div class="body">
                 <h3>Neem Soap</h3>
@@ -575,7 +562,6 @@
             <article class="product" data-cat="best soap">
               <div class="photo">
                 <img src="assets/img5.webp" alt="Golden D Tan handmade soap bars with turmeric root and powder" loading="lazy" />
-                <span class="tag tag-best">Best Seller</span>
               </div>
               <div class="body">
                 <h3>D Tan Soap</h3>
@@ -588,7 +574,6 @@
             <article class="product" data-cat="best soap">
               <div class="photo">
                 <img src="assets/img6.webp" alt="Pink rose handmade soap bars with a rose and rose petals" loading="lazy" />
-                <span class="tag tag-best">Best Seller</span>
               </div>
               <div class="body">
                 <h3>Rose Soap</h3>
@@ -601,7 +586,6 @@
             <article class="product" data-cat="best soap">
               <div class="photo">
                 <img src="assets/img7.webp" alt="Black charcoal handmade soap bars with charcoal pieces" loading="lazy" />
-                <span class="tag tag-best">Best Seller</span>
               </div>
               <div class="body">
                 <h3>Charcoal Soap</h3>
@@ -614,7 +598,6 @@
             <article class="product" data-cat="soap">
               <div class="photo">
                 <img src="assets/img8.webp" alt="Golden haldi tulsi handmade soap bars with tulsi leaves and turmeric root" loading="lazy" />
-                <span class="tag">Haldi + Tulsi</span>
               </div>
               <div class="body">
                 <h3>Haldi Tulsi Soap</h3>
@@ -627,7 +610,6 @@
             <article class="product" data-cat="soap">
               <div class="photo">
                 <img src="assets/img9.webp" alt="Mustard haldi besan handmade soap bars with besan flour and chickpeas" loading="lazy" />
-                <span class="tag">Haldi + Besan</span>
               </div>
               <div class="body">
                 <h3>Haldi Besan Soap</h3>
@@ -640,7 +622,6 @@
             <article class="product" data-cat="soap">
               <div class="photo">
                 <img src="assets/img10.webp" alt="Deep pink beetroot handmade soap bars with sliced beetroot" loading="lazy" />
-                <span class="tag">Beetroot</span>
               </div>
               <div class="body">
                 <h3>Beet Soap</h3>
@@ -653,7 +634,6 @@
             <article class="product" data-cat="soap">
               <div class="photo">
                 <img src="assets/img11.webp" alt="Creamy rice potato handmade soap bars with rice grains and potato" loading="lazy" />
-                <span class="tag">Rice + Potato</span>
               </div>
               <div class="body">
                 <h3>Rice Potato Soap</h3>
@@ -666,7 +646,6 @@
             <article class="product" data-cat="soap">
               <div class="photo">
                 <img src="assets/img12.webp" alt="Beige chandan sandalwood handmade soap bars with sandalwood pieces" loading="lazy" />
-                <span class="tag">Sandalwood</span>
               </div>
               <div class="body">
                 <h3>Chandan Soap</h3>
@@ -679,7 +658,6 @@
             <article class="product" data-cat="soap">
               <div class="photo">
                 <img src="assets/img13.webp" alt="Green moringa handmade soap bars with moringa leaves and powder" loading="lazy" />
-                <span class="tag">Moringa</span>
               </div>
               <div class="body">
                 <h3>Moringa Soap</h3>
@@ -692,7 +670,6 @@
             <article class="product" data-cat="soap">
               <div class="photo">
                 <img src="assets/img14.webp" alt="Orange kesuda handmade soap bars with kesuda flowers" loading="lazy" />
-                <span class="tag">Kesuda Flowers</span>
               </div>
               <div class="body">
                 <h3>Kesuda Soap</h3>
@@ -705,7 +682,6 @@
             <article class="product" data-cat="soap">
               <div class="photo">
                 <img src="assets/img15.webp" alt="Pale multani mitti handmade soap bars with clay chunks" loading="lazy" />
-                <span class="tag">Fuller's Earth</span>
               </div>
               <div class="body">
                 <h3>Multani Mitti Soap</h3>
@@ -718,7 +694,6 @@
             <article class="product" data-cat="other">
               <div class="photo">
                 <img src="assets/img16.webp" alt="Mini handmade hotel soap bars in natural colours with dried petals" loading="lazy" />
-                <span class="tag">For Hotels</span>
               </div>
               <div class="body">
                 <h3>Hotel Soaps</h3>
@@ -731,7 +706,6 @@
             <article class="product" data-cat="other">
               <div class="photo">
                 <img src="assets/img17.webp" alt="Herbal hair oil bottle with amla, curry leaves and hibiscus flower" loading="lazy" />
-                <span class="tag">Hair Care</span>
               </div>
               <div class="body">
                 <h3>40+ Jadibuti Herbal Hair Oil &amp; Shampoo</h3>
