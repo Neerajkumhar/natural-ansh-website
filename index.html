@@ -120,7 +120,7 @@
       .hero { background: var(--bg); }
       .hero .wrap {
         display: flex; flex-direction: column; align-items: center; text-align: center;
-        padding-block: 76px 84px;
+        padding-block: 68px 72px;
       }
       .hero .wrap > * { min-width: 0; }
       .kicker {
@@ -133,34 +133,16 @@
       .hero .lede strong { color: var(--ink); font-weight: 600; }
       .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 32px; }
       .hero-ctas .btn { padding: 13px 28px; min-height: 52px; font-size: 17px; }
-      .hero-note {
-        display: flex; align-items: center; gap: 12px; text-align: left;
-        margin-top: 30px; font-size: 15.5px; color: var(--grey); max-width: 620px;
-        background: var(--glass-grey); border: 1px solid var(--line);
-        -webkit-backdrop-filter: saturate(180%) blur(16px);
-        backdrop-filter: saturate(180%) blur(16px);
-        border-radius: 18px; padding: 15px 20px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+      .hero-visual {
+        width: min(1020px, 100%); margin: 40px 0 0;
+        background: radial-gradient(ellipse 62% 58% at 50% 52%, rgba(233, 244, 236, .95), rgba(245, 245, 247, 0) 72%);
       }
-      .hero-note svg { width: 22px; height: 22px; flex: none; color: var(--green); }
-      .hero-note strong { color: var(--ink); font-weight: 600; }
-      .hero-photo { position: relative; width: min(980px, 100%); margin: 52px 0 0; }
-      .hero-photo .frame { border-radius: 28px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .14); }
-      .hero-photo .frame img { width: 100%; height: 560px; object-fit: cover; }
-      .hero-stamp {
-        position: absolute; top: 22px; left: 22px; z-index: 2;
-        background: rgba(255, 255, 255, .62); color: var(--ink);
-        -webkit-backdrop-filter: saturate(180%) blur(18px);
-        backdrop-filter: saturate(180%) blur(18px);
-        border: 1px solid var(--glass-border);
-        box-shadow: 0 8px 28px rgba(0, 0, 0, .14), inset 0 1px 0 rgba(255, 255, 255, .9);
-        display: inline-flex; align-items: baseline; gap: 8px;
-        border-radius: 980px; padding: 10px 20px; line-height: 1.15;
+      .hero-visual img {
+        width: 100%; height: auto;
+        filter: drop-shadow(0 26px 34px rgba(0, 0, 0, .16));
+        animation: heroFloat 7s ease-in-out infinite;
       }
-      .hero-stamp .b1 { font-size: 21px; font-weight: 700; letter-spacing: -.02em; color: var(--green-dark); }
-      .hero-stamp .b2 { font-size: 14px; font-weight: 600; }
-      .hero-photo figcaption { margin-top: 20px; font-size: 15px; color: var(--grey); }
-      .hero-photo figcaption strong { font-weight: 600; color: var(--ink); margin-right: 6px; }
+      @keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
       /* ---------- trust strip: glass tiles on light grey ---------- */
       .trust { background: var(--bg-alt); }
@@ -315,6 +297,9 @@
         display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
         font-size: 13.5px; color: var(--grey-2);
       }
+      .footer-credit { margin-top: 18px; text-align: center; font-size: 13px; color: var(--grey-2); }
+      .footer-credit a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+      .footer-credit a:hover { color: var(--green); }
 
       /* ---------- floating WhatsApp: glass green pill ---------- */
       .wa-float {
@@ -361,13 +346,7 @@
         .hero .lede { font-size: 19px; margin-top: 18px; }
         .hero-ctas { margin-top: 28px; width: 100%; }
         .hero-ctas .btn { flex: 1 1 100%; max-width: 380px; }
-        .hero-note { margin-top: 24px; text-align: left; }
-        .hero-photo { margin-top: 40px; }
-        .hero-photo .frame { border-radius: 22px; }
-        .hero-photo .frame img { height: 380px; }
-        .hero-stamp { top: 16px; left: 16px; padding: 8px 16px; }
-        .hero-stamp .b1 { font-size: 18px; }
-        .hero-stamp .b2 { font-size: 13px; }
+        .hero-visual { margin-top: 30px; }
         .trust .wrap { gap: 12px; padding-block: 28px; }
         .trust .item { padding: 18px; border-radius: 18px; }
         .section { padding-block: 64px; }
@@ -408,13 +387,11 @@
         .trust svg { width: 22px; height: 22px; }
         .trust .t1 { font-size: 15.5px; }
         .trust .t2 { font-size: 13px; }
-        .hero-photo .frame img { height: 340px; }
       }
       @media (max-width: 360px) {
         .brand img { width: 78px; }
         .product h3 { font-size: 17px; }
         .filter-btn { font-size: 13px; padding: 8px 13px; }
-        .hero-photo .frame img { height: 310px; }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -484,30 +461,17 @@
       <div class="hero">
         <div class="wrap">
           <div>
-            <span class="kicker">Natural Ansh, Jamnagar</span>
-            <h1>Handmade soap, <em>100% <span class="nw">chemical-free.</span></em></h1>
-            <p class="lede">
-              Pure, handmade soaps from <strong>Natural Ansh Gruh Udhyog</strong> in Jamnagar, Gujarat.
-              Every bar is made by hand by women, as part of a women empowerment project that is
-              <strong>making a social change</strong> - one bar at a time.
-            </p>
+            <h1>Handmade soap. <em>100% <span class="nw">chemical-free.</span></em></h1>
+            <p class="lede">Pure bars made by hand in Jamnagar, by women.</p>
             <div class="hero-ctas">
               <a class="btn btn-wa" href="https://wa.me/918347728612?text=Hello%20Natural%20Ansh%2C%20I%20want%20to%20order%20your%20handmade%20soaps." target="_blank" rel="noopener">
                 <svg aria-hidden="true"><use href="#i-wa"/></svg> Shop on WhatsApp
               </a>
               <a class="btn btn-outline" href="#products">See all products</a>
             </div>
-            <p class="hero-note">
-              <svg aria-hidden="true"><use href="#i-heart"/></svg>
-              <span><strong>5% of our total profit goes to social work.</strong> When you buy a bar, you support the women who made it.</span>
-            </p>
           </div>
-          <figure class="hero-photo">
-            <div class="frame">
-              <img src="assets/img3.webp" alt="Freshly made Natural Ansh herbal soap bars, stacked in rows" width="640" height="615" />
-            </div>
-            <span class="hero-stamp" aria-hidden="true"><span class="b1">100%</span><span class="b2">Chemical Free</span></span>
-            <figcaption><strong>Fresh batches.</strong>Poured, set and packed by hand in Jamnagar.</figcaption>
+          <figure class="hero-visual">
+            <img src="assets/img3.webp" alt="Natural Ansh handmade soap bars - neem, rose, turmeric and charcoal - with neem leaves, rose petals, turmeric root and charcoal pieces" width="1800" height="873" fetchpriority="high" />
           </figure>
         </div>
       </div>
@@ -853,6 +817,7 @@
           <span>Natural Ansh Gruh Udhyog, Jamnagar</span>
           <span>Making a social change - 5% of profit goes to social work</span>
         </div>
+        <p class="footer-credit">Made by <a href="https://visuark.vercel.app" target="_blank" rel="noopener">Visuark</a> with love.</p>
       </div>
     </footer>
 
@@ -917,7 +882,7 @@
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         document.documentElement.classList.add("js");
         var els = document.querySelectorAll(
-          ".hero .kicker, .hero h1, .hero .lede, .hero-note, .trust .item, " +
+          ".hero h1, .hero .lede, .hero-ctas, .hero-visual, .trust .item, " +
           ".section-head, .products-note, .mission .kicker, .mission h2, .mission .lede, .fact, .step"
         );
         if (reduced || !("IntersectionObserver" in window)) {
