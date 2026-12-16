@@ -55,6 +55,131 @@
       .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--d, 0s); }
       .js .reveal.in { opacity: 1; transform: none; }
 
+      /* ---------- cute preloader: bouncing logo, rising soap bubbles ---------- */
+      body.preloading { overflow: hidden; }
+      .preloader {
+        position: fixed; inset: 0; z-index: 300;
+        display: flex; align-items: center; justify-content: center;
+        background: radial-gradient(ellipse 58% 46% at 50% 46%, rgba(233, 244, 236, .95), #ffffff 72%);
+        /* Safety net: even with no JS it fades itself out and stops blocking. */
+        animation: preloaderAutoHide .4s ease 1.25s forwards;
+        transition: opacity .42s ease, visibility 0s linear .42s;
+      }
+      .preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+      @keyframes preloaderAutoHide { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+      .preloader .bubble {
+        position: absolute; left: var(--x); bottom: -70px;
+        width: var(--s); height: var(--s); border-radius: 50%;
+        background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, .98) 0 16%, rgba(255, 255, 255, .45) 38%, rgba(205, 238, 218, .22) 68%, rgba(23, 114, 69, .08) 100%);
+        border: 1px solid rgba(23, 114, 69, .2);
+        box-shadow: inset -3px -5px 9px rgba(23, 114, 69, .1), inset 2px 3px 6px rgba(255, 255, 255, .9);
+        opacity: 0; pointer-events: none;
+        animation: bubbleRise var(--t) ease-in infinite;
+        animation-delay: var(--d);
+      }
+      @keyframes bubbleRise {
+        0% { transform: translate3d(0, 0, 0) scale(.82); opacity: 0; }
+        12% { opacity: .95; }
+        30% { transform: translate3d(calc(var(--drift) * -.55), -34vh, 0) scale(.96); }
+        55% { transform: translate3d(calc(var(--drift) * .7), -62vh, 0) scale(1); opacity: .9; }
+        80% { transform: translate3d(calc(var(--drift) * -.3), -88vh, 0) scale(1.03); opacity: .75; }
+        100% { transform: translate3d(var(--drift), -112vh, 0) scale(1.06); opacity: 0; }
+      }
+      .preloader-center {
+        position: relative; z-index: 1;
+        display: flex; flex-direction: column; align-items: center;
+        padding: 24px; text-align: center;
+      }
+      .preloader-logo {
+        width: min(196px, 56vw); height: auto;
+        filter: drop-shadow(0 16px 22px rgba(17, 92, 54, .16));
+        animation: logoBounce 1s ease-in-out infinite;
+        transform-origin: 50% 92%;
+      }
+      @keyframes logoBounce {
+        0%, 100% { transform: translateY(0) scale(1, 1); }
+        34% { transform: translateY(-13px) scale(.99, 1.025); }
+        52% { transform: translateY(-14px) scale(1, 1); }
+        78% { transform: translateY(0) scale(1.035, .955); }
+        90% { transform: translateY(-3px) scale(.995, 1.01); }
+      }
+      .preloader-shadow {
+        width: 128px; height: 15px; margin-top: 10px; border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(17, 92, 54, .22), rgba(17, 92, 54, 0) 70%);
+        animation: shadowPulse 1s ease-in-out infinite;
+      }
+      @keyframes shadowPulse {
+        0%, 78%, 100% { transform: scaleX(1); opacity: .85; }
+        40%, 55% { transform: scaleX(.72); opacity: .45; }
+      }
+      .preloader-text {
+        margin-top: 20px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--green-dark);
+      }
+      .preloader-text .dot { display: inline-block; animation: dotBob .9s ease-in-out infinite; }
+      .preloader-text .dot:nth-child(2) { animation-delay: .14s; }
+      .preloader-text .dot:nth-child(3) { animation-delay: .28s; }
+      @keyframes dotBob { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-4px); } }
+      .preloader-track {
+        width: 148px; height: 6px; margin-top: 15px; border-radius: 980px; overflow: hidden;
+        background: rgba(23, 114, 69, .12);
+        box-shadow: inset 0 1px 2px rgba(17, 92, 54, .12);
+      }
+      .preloader-fill {
+        display: block; height: 100%; width: 0; border-radius: 980px;
+        background: linear-gradient(90deg, #7fc79b, var(--green));
+        animation: preloaderFill 1.05s cubic-bezier(.22, .61, .36, 1) forwards;
+      }
+      @keyframes preloaderFill { from { width: 4%; } to { width: 100%; } }
+
+      /* ---------- cute bubble loader for share / order waits ---------- */
+      .bubble-loader { display: none; align-items: flex-end; gap: 4px; height: 19px; flex: none; }
+      .bubble-loader i {
+        display: block; border-radius: 50%;
+        background: radial-gradient(circle at 32% 28%, #ffffff 0 24%, rgba(255, 255, 255, .55) 48%, rgba(255, 255, 255, .14) 100%);
+        border: 1px solid rgba(255, 255, 255, .8);
+        box-shadow: inset 0 -2px 4px rgba(255, 255, 255, .35);
+        animation: bubbleBob .72s ease-in-out infinite;
+      }
+      .bubble-loader i:nth-child(1) { width: 8px; height: 8px; }
+      .bubble-loader i:nth-child(2) { width: 11px; height: 11px; animation-delay: .13s; }
+      .bubble-loader i:nth-child(3) { width: 9px; height: 9px; animation-delay: .26s; }
+      @keyframes bubbleBob {
+        0%, 100% { transform: translateY(0) scale(1); }
+        42% { transform: translateY(-6px) scale(1.08); }
+        68% { transform: translateY(0) scale(.94, .88); }
+      }
+      .btn.is-sharing { cursor: progress; }
+      .btn.is-sharing > svg { display: none; }
+      .btn.is-sharing .bubble-loader { display: inline-flex; }
+      /* green-on-white variant, used over the product detail photo */
+      .detail-visual { position: relative; }
+      .detail-img-loader {
+        position: absolute; inset: 0; z-index: 2;
+        display: none; align-items: center; justify-content: center; pointer-events: none;
+      }
+      .detail-img-loader.on { display: flex; }
+      .detail-img-loader .bubble-loader { display: inline-flex; height: 28px; gap: 6px; }
+      .detail-img-loader .bubble-loader i {
+        background: radial-gradient(circle at 32% 28%, #ffffff 0 22%, rgba(233, 244, 236, .75) 48%, rgba(23, 114, 69, .14) 100%);
+        border-color: rgba(23, 114, 69, .38);
+        box-shadow: inset 0 -3px 6px rgba(23, 114, 69, .14);
+      }
+      .detail-img-loader .bubble-loader i:nth-child(1) { width: 13px; height: 13px; }
+      .detail-img-loader .bubble-loader i:nth-child(2) { width: 18px; height: 18px; }
+      .detail-img-loader .bubble-loader i:nth-child(3) { width: 15px; height: 15px; }
+      /* tiny bubble pop when a soap is added to the cart */
+      .bubble-pop {
+        position: fixed; z-index: 210; pointer-events: none; border-radius: 50%;
+        background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, .98) 0 18%, rgba(205, 238, 218, .5) 55%, rgba(23, 114, 69, .12) 100%);
+        border: 1px solid rgba(23, 114, 69, .3);
+        box-shadow: inset -2px -3px 6px rgba(23, 114, 69, .12);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .preloader .bubble { display: none; }
+        .preloader-logo, .preloader-shadow, .preloader-text .dot, .bubble-loader i { animation: none; }
+        .preloader-fill { animation: none; width: 100%; }
+      }
+
       /* ---------- top bar ---------- */
       .topbar { background: var(--bg-alt); color: var(--ink); font-size: 13px; }
       .topbar .wrap { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; flex-wrap: wrap; }
@@ -624,6 +749,61 @@
     </style>
   </head>
   <body>
+    <div class="preloader" id="preloader" role="status" aria-label="Loading Natural Ansh">
+      <span class="bubble" aria-hidden="true" style="--x:6%;--s:20px;--t:3.6s;--d:-1.1s;--drift:26px"></span>
+      <span class="bubble" aria-hidden="true" style="--x:14%;--s:42px;--t:4.4s;--d:-2.6s;--drift:-30px"></span>
+      <span class="bubble" aria-hidden="true" style="--x:23%;--s:15px;--t:3.1s;--d:-.5s;--drift:18px"></span>
+      <span class="bubble" aria-hidden="true" style="--x:32%;--s:30px;--t:4s;--d:-3.1s;--drift:-22px"></span>
+      <span class="bubble" aria-hidden="true" style="--x:41%;--s:17px;--t:3.3s;--d:-1.8s;--drift:24px"></span>
+      <span class="bubble" aria-hidden="true" style="--x:48%;--s:52px;--t:4.8s;--d:-3.9s;--drift:-26px"></span>
+      <span class="bubble" aria-hidden="true" style="--x:57%;--s:22px;--t:3.5s;--d:-.9s;--drift:20px"></span>
+      <span class="bubble" aria-hidden="true" style="--x:65%;--s:36px;--t:4.2s;--d:-2.2s;--drift:-28px"></span>
+      <span class="bubble" aria-hidden="true" style="--x:73%;--s:14px;--t:3s;--d:-1.5s;--drift:16px"></span>
+      <span class="bubble" aria-hidden="true" style="--x:80%;--s:28px;--t:3.9s;--d:-3.4s;--drift:-20px"></span>
+      <span class="bubble" aria-hidden="true" style="--x:87%;--s:46px;--t:4.6s;--d:-1.9s;--drift:24px"></span>
+      <span class="bubble" aria-hidden="true" style="--x:93%;--s:18px;--t:3.4s;--d:-.3s;--drift:-16px"></span>
+      <div class="preloader-center">
+        <img class="preloader-logo" src="assets/img2.webp" alt="" width="450" height="252" fetchpriority="high" />
+        <div class="preloader-shadow" aria-hidden="true"></div>
+        <p class="preloader-text">Lathering up<span class="dot" aria-hidden="true">.</span><span class="dot" aria-hidden="true">.</span><span class="dot" aria-hidden="true">.</span></p>
+        <div class="preloader-track" aria-hidden="true"><span class="preloader-fill"></span></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        /* Preloader: show once on page load, fade out as soon as the page
+           is ready, and never block for more than about 1.1 seconds.
+           It is removed from the page after fading, so in-page navigation
+           (cart, product detail) never brings it back. */
+        var el = document.getElementById("preloader");
+        if (!el) return;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var start = Date.now();
+        var minShow = reduced ? 320 : 600;
+        var maxBlock = 1100;
+        var hidden = false;
+        document.body.classList.add("preloading");
+        function hideNow() {
+          if (hidden) return;
+          hidden = true;
+          el.classList.add("done");
+          document.body.classList.remove("preloading");
+          setTimeout(function () { el.remove(); }, reduced ? 60 : 520);
+        }
+        function requestHide() {
+          var elapsed = Date.now() - start;
+          var delay = Math.max(0, Math.min(minShow - elapsed, maxBlock - elapsed));
+          setTimeout(hideNow, delay);
+        }
+        if (document.readyState === "complete") requestHide();
+        else window.addEventListener("load", requestHide);
+        setTimeout(requestHide, maxBlock);
+        el.addEventListener("click", hideNow);
+        window.addEventListener("pageshow", function (e) {
+          if (e.persisted) hideNow();
+        });
+      })();
+    </script>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <symbol id="i-wa" viewBox="0 0 24 24">
         <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.17c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/>
@@ -660,7 +840,7 @@
       <div class="wrap">
         <div class="header-row">
           <a class="brand" href="#top" aria-label="Natural Ansh - home">
-            <img src="assets/img2.webp" alt="Natural Ansh logo" width="450" height="252" />
+            <img src="assets/img3.webp" alt="Natural Ansh logo" width="450" height="252" />
           </a>
           <nav class="main" aria-label="Main">
             <a href="#products">Products</a>
@@ -701,7 +881,7 @@
             </div>
           </div>
           <figure class="hero-visual">
-            <img src="assets/img3.webp" alt="Natural Ansh handmade soap bars - neem, rose, turmeric and charcoal - with neem leaves, rose petals, turmeric root and charcoal pieces" width="1800" height="873" fetchpriority="high" />
+            <img src="assets/img4.webp" alt="Natural Ansh handmade soap bars - neem, rose, turmeric and charcoal - with neem leaves, rose petals, turmeric root and charcoal pieces" width="1800" height="873" fetchpriority="high" />
           </figure>
         </div>
       </div>
@@ -743,7 +923,7 @@
           <div class="products" id="productGrid">
             <article class="product" data-cat="best soap">
               <div class="photo">
-                <img src="assets/img4.webp" alt="Green neem handmade soap bars with fresh neem leaves" loading="lazy" />
+                <img src="assets/img5.webp" alt="Green neem handmade soap bars with fresh neem leaves" loading="lazy" />
               </div>
               <div class="body">
                 <h3>Neem Soap</h3>
@@ -760,7 +940,7 @@
             </article>
             <article class="product" data-cat="best soap">
               <div class="photo">
-                <img src="assets/img5.webp" alt="Golden D Tan handmade soap bars with turmeric root and powder" loading="lazy" />
+                <img src="assets/img6.webp" alt="Golden D Tan handmade soap bars with turmeric root and powder" loading="lazy" />
               </div>
               <div class="body">
                 <h3>D Tan Soap</h3>
@@ -777,7 +957,7 @@
             </article>
             <article class="product" data-cat="best soap">
               <div class="photo">
-                <img src="assets/img6.webp" alt="Pink rose handmade soap bars with a rose and rose petals" loading="lazy" />
+                <img src="assets/img7.webp" alt="Pink rose handmade soap bars with a rose and rose petals" loading="lazy" />
               </div>
               <div class="body">
                 <h3>Rose Soap</h3>
@@ -794,7 +974,7 @@
             </article>
             <article class="product" data-cat="best soap">
               <div class="photo">
-                <img src="assets/img7.webp" alt="Black charcoal handmade soap bars with charcoal pieces" loading="lazy" />
+                <img src="assets/img8.webp" alt="Black charcoal handmade soap bars with charcoal pieces" loading="lazy" />
               </div>
               <div class="body">
                 <h3>Charcoal Soap</h3>
@@ -811,7 +991,7 @@
             </article>
             <article class="product" data-cat="soap">
               <div class="photo">
-                <img src="assets/img8.webp" alt="Golden haldi tulsi handmade soap bars with tulsi leaves and turmeric root" loading="lazy" />
+                <img src="assets/img9.webp" alt="Golden haldi tulsi handmade soap bars with tulsi leaves and turmeric root" loading="lazy" />
               </div>
               <div class="body">
                 <h3>Haldi Tulsi Soap</h3>
@@ -828,7 +1008,7 @@
             </article>
             <article class="product" data-cat="soap">
               <div class="photo">
-                <img src="assets/img9.webp" alt="Mustard haldi besan handmade soap bars with besan flour and chickpeas" loading="lazy" />
+                <img src="assets/img10.webp" alt="Mustard haldi besan handmade soap bars with besan flour and chickpeas" loading="lazy" />
               </div>
               <div class="body">
                 <h3>Haldi Besan Soap</h3>
@@ -845,7 +1025,7 @@
             </article>
             <article class="product" data-cat="soap">
               <div class="photo">
-                <img src="assets/img10.webp" alt="Deep pink beetroot handmade soap bars with sliced beetroot" loading="lazy" />
+                <img src="assets/img11.webp" alt="Deep pink beetroot handmade soap bars with sliced beetroot" loading="lazy" />
               </div>
               <div class="body">
                 <h3>Beet Soap</h3>
@@ -862,7 +1042,7 @@
             </article>
             <article class="product" data-cat="soap">
               <div class="photo">
-                <img src="assets/img11.webp" alt="Creamy rice potato handmade soap bars with rice grains and potato" loading="lazy" />
+                <img src="assets/img12.webp" alt="Creamy rice potato handmade soap bars with rice grains and potato" loading="lazy" />
               </div>
               <div class="body">
                 <h3>Rice Potato Soap</h3>
@@ -879,7 +1059,7 @@
             </article>
             <article class="product" data-cat="soap">
               <div class="photo">
-                <img src="assets/img12.webp" alt="Beige chandan sandalwood handmade soap bars with sandalwood pieces" loading="lazy" />
+                <img src="assets/img13.webp" alt="Beige chandan sandalwood handmade soap bars with sandalwood pieces" loading="lazy" />
               </div>
               <div class="body">
                 <h3>Chandan Soap</h3>
@@ -896,7 +1076,7 @@
             </article>
             <article class="product" data-cat="soap">
               <div class="photo">
-                <img src="assets/img13.webp" alt="Green moringa handmade soap bars with moringa leaves and powder" loading="lazy" />
+                <img src="assets/img14.webp" alt="Green moringa handmade soap bars with moringa leaves and powder" loading="lazy" />
               </div>
               <div class="body">
                 <h3>Moringa Soap</h3>
@@ -913,7 +1093,7 @@
             </article>
             <article class="product" data-cat="soap">
               <div class="photo">
-                <img src="assets/img14.webp" alt="Orange kesuda handmade soap bars with kesuda flowers" loading="lazy" />
+                <img src="assets/img15.webp" alt="Orange kesuda handmade soap bars with kesuda flowers" loading="lazy" />
               </div>
               <div class="body">
                 <h3>Kesuda Soap</h3>
@@ -930,7 +1110,7 @@
             </article>
             <article class="product" data-cat="soap">
               <div class="photo">
-                <img src="assets/img15.webp" alt="Pale multani mitti handmade soap bars with clay chunks" loading="lazy" />
+                <img src="assets/img16.webp" alt="Pale multani mitti handmade soap bars with clay chunks" loading="lazy" />
               </div>
               <div class="body">
                 <h3>Multani Mitti Soap</h3>
@@ -947,7 +1127,7 @@
             </article>
             <article class="product" data-cat="other">
               <div class="photo">
-                <img src="assets/img16.webp" alt="Mini handmade hotel soap bars in natural colours with dried petals" loading="lazy" />
+                <img src="assets/img17.webp" alt="Mini handmade hotel soap bars in natural colours with dried petals" loading="lazy" />
               </div>
               <div class="body">
                 <h3>Hotel Soaps</h3>
@@ -964,7 +1144,7 @@
             </article>
             <article class="product" data-cat="other">
               <div class="photo">
-                <img src="assets/img17.webp" alt="Herbal hair oil bottle with amla, curry leaves and hibiscus flower" loading="lazy" />
+                <img src="assets/img18.webp" alt="Herbal hair oil bottle with amla, curry leaves and hibiscus flower" loading="lazy" />
               </div>
               <div class="body">
                 <h3>40+ Jadibuti Herbal Hair Oil &amp; Shampoo</h3>
@@ -1089,7 +1269,7 @@
       <div class="wrap">
         <div class="footer-grid">
           <div class="footer-brand">
-            <img src="assets/img18.webp" alt="Natural Ansh logo" width="450" height="252" />
+            <img src="assets/img19.webp" alt="Natural Ansh logo" width="450" height="252" />
             <p>100% pure, chemical-free handmade soaps. A women empowerment project by Natural Ansh Gruh Udhyog, Jamnagar, Gujarat.</p>
           </div>
           <div>
@@ -1156,7 +1336,7 @@
       <div class="wrap detail-main">
         <div class="detail-grid">
           <div class="detail-visual">
-            <img id="detailImg" src="assets/img19.webp" alt="" />
+            <img id="detailImg" src="assets/img20.webp" alt="" />
           </div>
           <div class="detail-info">
             <span class="kicker" id="detailKicker">Handmade Soap</span>
@@ -1966,6 +2146,89 @@
             })
             .then(function () { els.order.classList.remove("is-sharing"); });
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        /* Cute bubble loaders for actions that can involve a short wait:
+           - Order buttons show bouncing bubbles while the product photo is
+             fetched and the WhatsApp share sheet opens (the existing
+             .is-sharing state drives this).
+           - Add to Cart pops a few tiny bubbles from the button.
+           - The product detail photo shows bubbles until it has loaded. */
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function makeBubbles() {
+          var span = document.createElement("span");
+          span.className = "bubble-loader";
+          span.setAttribute("aria-hidden", "true");
+          span.innerHTML = "<i></i><i></i><i></i>";
+          return span;
+        }
+        var shareBtns = document.querySelectorAll(
+          "#productGrid .product a.btn-wa, #cartOrder, #detailOrder"
+        );
+        shareBtns.forEach(function (btn) {
+          btn.insertBefore(makeBubbles(), btn.firstChild);
+          new MutationObserver(function () {
+            if (btn.classList.contains("is-sharing")) btn.setAttribute("aria-busy", "true");
+            else btn.removeAttribute("aria-busy");
+          }).observe(btn, { attributes: true, attributeFilter: ["class"] });
+        });
+
+        document.addEventListener("click", function (e) {
+          if (reduced || !e.target.closest) return;
+          var btn = e.target.closest(".add-cart, .detail-add");
+          if (!btn || !btn.animate) return;
+          var rect = btn.getBoundingClientRect();
+          var cx = rect.left + rect.width / 2;
+          var cy = rect.top + rect.height / 2;
+          for (var i = 0; i < 6; i++) {
+            var size = 7 + Math.random() * 9;
+            var bubble = document.createElement("span");
+            bubble.className = "bubble-pop";
+            bubble.setAttribute("aria-hidden", "true");
+            bubble.style.width = size + "px";
+            bubble.style.height = size + "px";
+            bubble.style.left = cx - size / 2 + "px";
+            bubble.style.top = cy - size / 2 + "px";
+            document.body.appendChild(bubble);
+            var angle = -Math.PI / 2 + (i - 2.5) * 0.42 + (Math.random() - 0.5) * 0.25;
+            var dist = 42 + Math.random() * 34;
+            var dx = Math.cos(angle) * dist;
+            var dy = Math.sin(angle) * dist - 14;
+            var anim = bubble.animate(
+              [
+                { transform: "translate(0, 0) scale(.55)", opacity: 0 },
+                { transform: "translate(" + dx * 0.55 + "px, " + dy * 0.55 + "px) scale(1)", opacity: 1, offset: 0.35 },
+                { transform: "translate(" + dx + "px, " + (dy - 22) + "px) scale(1.12)", opacity: 0 }
+              ],
+              { duration: 620 + Math.random() * 220, easing: "cubic-bezier(.22,.61,.36,1)" }
+            );
+            (function (b, a) {
+              a.onfinish = function () { b.remove(); };
+              a.oncancel = function () { b.remove(); };
+            })(bubble, anim);
+          }
+        });
+
+        var detailImg = document.getElementById("detailImg");
+        var detailVisual = document.querySelector(".detail-visual");
+        if (detailImg && detailVisual) {
+          var loader = document.createElement("div");
+          loader.className = "detail-img-loader";
+          loader.setAttribute("aria-hidden", "true");
+          loader.appendChild(makeBubbles());
+          detailVisual.appendChild(loader);
+          function syncDetailLoader() {
+            loader.classList.toggle("on", !detailImg.complete);
+          }
+          detailImg.addEventListener("load", syncDetailLoader);
+          detailImg.addEventListener("error", syncDetailLoader);
+          new MutationObserver(function () {
+            requestAnimationFrame(syncDetailLoader);
+          }).observe(detailImg, { attributes: true, attributeFilter: ["src"] });
+          syncDetailLoader();
+        }
       })();
     </script>
   </body>
